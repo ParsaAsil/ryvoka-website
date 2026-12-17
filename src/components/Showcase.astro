@@ -28,13 +28,9 @@ const features = [
   <div class="projects">
     {features.map(({ project, art, summary }, i) => (
       <div class:list={["panel", art, { active: i === 0 }]}>
-        <img
-          class="backdrop"
-          src={
-            art === "shandez" ? project.image : "/images/" + art + "-cover.webp"
-          }
-          alt=""
-        />
+        {art !== "shandez" && (
+          <img class="backdrop" src={"/images/" + art + "-cover.webp"} alt="" />
+        )}
         <button
           class="switch"
           aria-label={"Show " + project.name}
@@ -161,19 +157,17 @@ const features = [
   .panel:not(.active):after {
     background: linear-gradient(0deg, #000b, transparent 56%, #0007);
   }
-  .shandez .backdrop {
-    object-position: 77% 40%;
-    transform: scale(1.32);
-  }
-  .shandez {
+  .panel.shandez {
     color: #311911;
-    background: #eadac7;
+    background: #f4d6af;
   }
-  .shandez:not(.active):after {
-    background: linear-gradient(0deg, #f9e9d3 5%, #f9e9d330 82%, #f9e9d3);
-  }
-  .shandez.active:after {
-    background: #f3d6adef;
+  .panel.shandez:after,
+  .panel.shandez:not(.active):after {
+    background: repeating-radial-gradient(
+      circle at 100% 50%,
+      transparent 0 23px,
+      #99461218 24px 25px
+    );
   }
   .switch:not([hidden]) {
     display: flex;
@@ -365,9 +359,7 @@ const features = [
     .panel:not(.active):after {
       background: #0009;
     }
-    .shandez:not(.active):after {
-      background: #f7e3cacc;
-    }
+
     .phone {
       border-width: 3px;
     }

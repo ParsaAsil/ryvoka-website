@@ -12,9 +12,9 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
     <div class="contact-intro">
       <h1>Contact Parsa</h1>
       <p>
-        For a free review, include your website and tell me where customers get
-        stuck. If you’re starting from scratch, tell me about your business and
-        when you want to open.
+        I’ll work on your site with our team. For a free review, I’ll check how
+        your business appears in search and how easy it is to contact you on a
+        phone. I’ll tell you what I’d fix first.
       </p>
       <div class="contact-direct">
         <a href={`mailto:${site.email}`}>{site.email} ↗</a>
@@ -27,7 +27,7 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
       <p>
         {inquiryEndpoint
           ? "Share a few details and we’ll be in touch."
-          : "Share the details below to prepare an email to our studio."}
+          : "Open a draft in your email app or copy your message into webmail. You’ll send it yourself."}
       </p>
       <form
         id="inquiry"
@@ -35,6 +35,18 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
         method={inquiryEndpoint ? "post" : "get"}
         data-endpoint={inquiryEndpoint || ""}
       >
+        <label for="project">What can we help you with?</label>
+        <select id="project" name="project">
+          <option>New website</option>
+          <option>Website review</option>
+          {services.map((service) => (
+            <option>{service.name}</option>
+          ))}
+          <option>Launch</option>
+          <option>Grow</option>
+          <option>Scale</option>
+          <option>Other / not sure</option>
+        </select>
         <label for="name">
           Your name <span>*</span>
         </label>
@@ -56,14 +68,9 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
           required
           maxlength="254"
         />
-        <label for="business">Business name</label>
-        <input
-          id="business"
-          name="business"
-          autocomplete="organization"
-          maxlength="160"
-        />
-        <label for="website">Existing website (optional)</label>
+        <label for="website">
+          Website <span id="site-required">(optional)</span>
+        </label>
         <input
           type="text"
           id="website"
@@ -72,36 +79,38 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
           placeholder="www.example.com"
           maxlength="300"
         />
-        <label for="project">What can we help you with?</label>
-        <select id="project" name="project">
-          <option>Website review</option>
-          {services.map((service) => (
-            <option>{service.name}</option>
-          ))}
-          <option>Launch</option>
-          <option>Grow</option>
-          <option>Scale</option>
-          <option>Other / not sure</option>
-        </select>
         <label for="details">
-          Tell us about your goals <span>*</span>
+          <span id="prompt">
+            What does your business do, and what should visitors be able to do?
+          </span>{" "}
+          <span id="goal-required">*</span>
         </label>
         <textarea
           id="details"
           name="details"
-          rows="4"
+          rows="3"
           required
           maxlength="4000"
         ></textarea>
         <button class="button button-accent" type="submit">
-          {inquiryEndpoint ? "Send inquiry" : "Prepare inquiry email"}{" "}
+          {inquiryEndpoint ? "Send inquiry" : "Open email app"}{" "}
           <span aria-hidden="true">↗</span>
         </button>
+        {!inquiryEndpoint && (
+          <button type="submit" id="copy" class="copy">
+            Copy message for webmail
+          </button>
+        )}
         <p class="form-status" role="status"></p>
+        <textarea
+          aria-label="Message to copy"
+          id="backup"
+          readonly
+          hidden
+          rows="6"
+        ></textarea>
       </form>
       <p class="form-note">
-        {!inquiryEndpoint &&
-          "Your email app opens with the information you enter. Send it when you’re ready. "}
         <a href="/privacy">Privacy</a>
       </p>
     </div>
@@ -117,6 +126,31 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
     Array.from(select.options).some((option) => option.value === parameter)
   )
     select.value = parameter;
+  const website = document.querySelector<HTMLInputElement>("#website")!;
+  const details = document.querySelector<HTMLTextAreaElement>("#details")!;
+  const backup = document.querySelector<HTMLTextAreaElement>("#backup")!;
+  function updateFields() {
+    const review = select?.value === "Website review";
+    website.required = review;
+    details.required = !review;
+    document.querySelector("#site-required")!.textContent = review
+      ? "*"
+      : "(optional)";
+    document.querySelector("#goal-required")!.textContent = review
+      ? "(optional)"
+      : "*";
+    document.querySelector("#prompt")!.textContent = review
+      ? "Is there anything you’d like me to check?"
+      : select?.value === "New website"
+        ? "What does your business do, and what should visitors be able to do?"
+        : "What would you like help with?";
+  }
+  updateFields();
+  select?.addEventListener("change", updateFields);
+  form?.addEventListener("input", () => {
+    backup.hidden = true;
+    form.querySelector(".form-status")!.textContent = "";
+  });
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(form);
@@ -135,6 +169,7 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
         });
         if (!response.ok) throw new Error("Inquiry failed");
         form.reset();
+        updateFields();
         if (status)
           status.textContent =
             "Your inquiry was sent. Thank you for getting in touch!";
@@ -151,15 +186,45 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
     const body = [
       "Name: " + data.get("name"),
       "Email: " + data.get("email"),
-      "Business: " + data.get("business"),
-      "Website: " + data.get("website"),
+      ...(website.value ? ["Website: " + website.value] : []),
       "Service: " + data.get("project"),
       "",
       String(data.get("details")),
     ].join("\n");
-    location.href = `mailto:ryvokastudio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const address = form.action.slice("mailto:".length);
+    if (event.submitter?.id === "copy") {
+      try {
+        await navigator.clipboard.writeText(body);
+        if (status)
+          status.textContent = `Message copied. Paste it into an email to ${address} and send it.`;
+      } catch {
+        backup.value = body;
+        backup.hidden = false;
+        backup.select();
+        if (status)
+          status.textContent = `Copy the selected message below and email it to ${address}.`;
+      }
+      return;
+    }
+    location.href = `${form.action}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     if (status)
       status.textContent =
-        "Your email draft is ready to open. You can also email us directly.";
+        "Send the draft in your email app. If nothing opened, use Copy message for webmail.";
   });
 </script>
+<style>
+  #prompt {
+    color: var(--ink);
+  }
+  .copy {
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    min-height: 44px;
+  }
+  .form-status:empty {
+    display: none;
+  }
+</style>

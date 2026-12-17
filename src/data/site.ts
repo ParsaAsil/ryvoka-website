@@ -21,15 +21,16 @@ export const projects = [
     status: "Live website",
     color: "#5f3a33",
     headline: "Persian small plates and table reservations in Newport Beach.",
+    focus: "Choosing a place for dinner",
     intro:
-      "Vatan tells the story of Persian cuisine through a contemporary dining experience in Newport Beach. Its website brings the restaurant’s atmosphere, menu and reservation journey together.",
+      "Vatan serves Persian small plates in Newport Beach. A first-time guest wants to see what’s on the menu. A returning guest may just want a table.",
     deliverables: [
       "Website design and development",
       "Menu and restaurant storytelling",
       "Reservation-focused navigation",
     ],
     approach:
-      "The experience gives the food and cultural story room to breathe. Clear navigation connects visitors to the menu, reservations, events and practical information about visiting.",
+      "The opening photograph sets the mood for dinner. Guests can go straight to “Reserve a table” or open the menu before choosing a date.",
   },
   {
     slug: "vip-blacklane",
@@ -44,15 +45,16 @@ export const projects = [
     status: "Live website",
     color: "#333337",
     headline: "From comparing the fleet to booking a ride in Los Angeles.",
+    focus: "Planning an airport pickup",
     intro:
-      "VIP Blacklane offers premium chauffeur transportation. Its website makes the service, vehicles and booking journey easy to discover online.",
+      "A traveler booking a chauffeur in Los Angeles needs to know which vehicles are available and what the trip might cost.",
     deliverables: [
       "Website design and development",
       "Service and fleet presentation",
       "Online ride booking experience",
     ],
     approach:
-      "The visual language reflects premium transportation, with strong service imagery and a direct path to booking. Information about services, pricing and vehicles is organized around the questions a rider may have.",
+      "We put fleet and pricing information in the main navigation. Someone who already knows what they need can skip those steps and book a ride from the first screen.",
   },
   {
     slug: "shandez-persian-grill",
@@ -67,15 +69,16 @@ export const projects = [
     status: "In development",
     color: "#c2b29b",
     headline: "Pickup, delivery and catering for a Houston grill.",
+    focus: "Ordering dinner in Houston",
     intro:
-      "Shandez Persian Grill is a Houston restaurant serving charcoal-grilled kabobs and Persian food. We are developing its website around the everyday needs of guests.",
+      "Shandez guests may be picking up dinner, ordering delivery or arranging food for a group. Each visit starts with a different question.",
     deliverables: [
       "Website design and development",
       "Menu and catering information",
       "Ordering and visit experience",
     ],
     approach:
-      "The design uses food photography, clear menu navigation and convenient links to ordering. The website is being developed to help guests explore the restaurant and plan their visit.",
+      "We’re pairing the menu with an ordering link so diners can act as soon as they choose a dish. Catering has its own route for larger orders, and guests planning a visit can check the hours and address.",
   },
   {
     slug: "fritesfreak",
@@ -90,15 +93,16 @@ export const projects = [
     status: "Website project",
     color: "#627252",
     headline: "Booking a Belgian fry truck for an Orange County event.",
+    focus: "Hiring a food truck",
     intro:
-      "Frites Freak is an Orange County food truck with a bold identity, a distinctive menu and an event catering offering.",
+      "Frites Freak serves Belgian fries at events across Orange County. Hosts need to know whether the truck fits their event and what guests can order.",
     deliverables: [
       "Website project",
       "Menu presentation",
       "Event inquiry experience",
     ],
     approach:
-      "The site brings the food truck’s energetic personality to the screen, with prominent booking and menu journeys for visitors planning an event.",
+      "The site shows the types of events the truck serves alongside the menu. A host can review the food options and then use the booking link to discuss a date.",
   },
   {
     slug: "blossom-and-delight",
@@ -113,15 +117,16 @@ export const projects = [
     status: "Website project",
     color: "#cfc0a5",
     headline: "An event styling portfolio for Southern California hosts.",
+    focus: "Finding a style for an event",
     intro:
-      "Blossom & Delight offers luxury table design and event styling across Southern California.",
+      "Blossom & Delight designs tables for Southern California events. A host may have a color or mood in mind without knowing how to describe the setup.",
     deliverables: [
       "Website project",
       "Portfolio presentation",
       "Event inquiry experience",
     ],
     approach:
-      "The site uses a considered visual direction and provides a path from service exploration and portfolio browsing to an event inquiry.",
+      "The portfolio gives hosts examples to refer to when they reach out. Service descriptions explain which parts of the table design the team can handle.",
   },
   {
     slug: "northara-studio",
@@ -136,15 +141,16 @@ export const projects = [
     status: "Website project",
     color: "#536454",
     headline: "A studio’s fixed-scope website packages, explained.",
+    focus: "Comparing website packages",
     intro:
-      "Northara Studio offers professional online presence packages for small businesses.",
+      "Northara Studio sells fixed-scope websites. Before contacting the studio, a business owner needs to know what the price covers.",
     deliverables: [
       "Website project",
       "Service information architecture",
       "Portfolio and process presentation",
     ],
     approach:
-      "A restrained visual direction supports clear package information, process explanation and examples of the studio’s work.",
+      "The package descriptions spell out timing and revision limits. Visitors can compare those details with examples of finished sites before choosing a package.",
   },
 ];
 

@@ -824,8 +824,13 @@ em {
   }
 }
 @media (max-width: 480px) {
+  .header {
+    gap: 8px;
+  }
   .header-contact {
-    display: none;
+    white-space: nowrap;
+    gap: 5px;
+    min-height: 42px;
   }
   .brand {
     font-size: 32px;

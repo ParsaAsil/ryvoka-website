@@ -33,7 +33,10 @@ const { project } = Astro.props;
       target="_blank"
       rel="noopener"
     >
-      Visit {project.name} <span aria-hidden="true">↗</span>
+      {project.status === "In development"
+        ? "Preview the site"
+        : "Visit " + project.name}{" "}
+      <span aria-hidden="true">↗</span>
     </a>
   </section>
   <div class="wrap case-image" style={`--project-color:${project.color}`}>
@@ -55,12 +58,12 @@ const { project } = Astro.props;
       </ul>
     </aside>
     <div class="long-copy">
-      <h2>About {project.name}</h2>
+      <h2>{project.focus}</h2>
       <p>{project.intro}</p>
-      <h3>The experience</h3>
+      <h3>How the site works</h3>
       <p>{project.approach}</p>
-      <a href={project.url} class="text-link" target="_blank" rel="noopener">
-        Explore the website ↗
+      <a href="/contact?project=New%20website" class="text-link">
+        Talk to Parsa about your site ↗
       </a>
     </div>
   </section>
