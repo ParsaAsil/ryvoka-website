@@ -16,6 +16,12 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     href={project.url}
     aria-label={`${address} Preview — ${project.name}`}
   >
+    <img
+      class="art"
+      src={project.backdrop}
+      alt=""
+      loading={priority ? "eager" : "lazy"}
+    />
     <span class="browser">
       <span class="bar" aria-hidden="true">
         <i></i>
@@ -71,6 +77,12 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
         </form>
       </div>
       <div class="canvas">
+        <img
+          class="art"
+          src={project.backdrop}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+        />
         <a
           class="viewer"
           href={project.url}
@@ -214,14 +226,44 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
   .preview {
     container-type: inline-size;
   }
-  .stage {
+  .stage,
+  .canvas {
+    position: relative;
+    isolation: isolate;
+    background: var(--tone);
+    overflow: hidden;
+  }
+  .art,
+  .stage::before,
+  .canvas::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    object-fit: cover;
+  }
+  .art {
+    transform: scale(1.15);
+    filter: blur(clamp(5px, 1.6cqw, 16px)) saturate(65%);
+    opacity: 0.74;
+  }
+  .canvas .art {
+    filter: blur(clamp(9px, 1.6vw, 22px)) saturate(55%);
+    opacity: 0.6;
+  }
+  .stage::before,
+  .canvas::before {
+    content: "";
+    z-index: -1;
     background:
-      linear-gradient(135deg, #fff3, transparent 50%, #0003), var(--tone);
-    display: grid;
-    place-items: center;
+      linear-gradient(125deg, #fff1, transparent 30%, #1d0c0344),
+      radial-gradient(ellipse, #140a055c, transparent 76%);
   }
   .stage {
-    position: relative;
+    display: grid;
+    place-items: center;
     aspect-ratio: 1.36;
     overflow: hidden;
     border-radius: 12px;
@@ -237,7 +279,7 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
   .browser {
     width: 82%;
     margin-right: 6%;
-    margin-bottom: 4%;
+    margin-bottom: 2%;
     border-radius: 1.1cqw;
     overflow: hidden;
     background: #fff;
@@ -281,7 +323,7 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     align-items: center;
     gap: 7px;
     color: white;
-    background: #181916ec;
+    background: #181916;
     border-radius: 30px;
     padding: 8px 13px;
     font-size: 13px;
@@ -342,9 +384,6 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     justify-content: center;
     gap: 24px;
     padding: 32px 5%;
-    background:
-      radial-gradient(ellipse at 5% 3%, #fff5, transparent 65%),
-      linear-gradient(140deg, transparent 55%, #14090044), var(--tone);
   }
   .viewer {
     display: grid;

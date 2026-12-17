@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660">
+  <defs>
+    <pattern id="check" width="160" height="136" patternUnits="userSpaceOnUse" patternTransform="rotate(-14) skewX(-9)">
+      <rect width="160" height="136" fill="#e5a91e"/>
+      <path fill="#ffda45" d="M0 16Q40 40 80 16V84Q40 108 0 84ZM80 84Q120 60 160 84V136H80ZM80 0H160V16Q120 -8 80 16Z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#check)" d="M0 0H900V660H0Z"/>
+</svg>

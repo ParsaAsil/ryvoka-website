@@ -23,6 +23,7 @@ export const projects = [
     url: "https://www.eatvatan.com/",
     status: "Live website",
     color: "#99624e",
+    backdrop: "/images/vatan-cover.webp",
     headline: "Persian small plates and table reservations in Newport Beach.",
     focus: "Choosing a place for dinner",
     intro:
@@ -50,6 +51,7 @@ export const projects = [
     url: "https://www.vipblacklane.com/",
     status: "Live website",
     color: "#526379",
+    backdrop: "/images/vip-cover.webp",
     headline: "From comparing the fleet to booking a ride in Los Angeles.",
     focus: "Planning an airport pickup",
     intro:
@@ -77,6 +79,7 @@ export const projects = [
     url: "https://www.shandezpersiangrill.com/",
     status: "Website project",
     color: "#c2b29b",
+    backdrop: "/images/terracotta.svg",
     headline: "Pickup, delivery and catering for a Houston grill.",
     focus: "Ordering dinner in Houston",
     intro:
@@ -104,6 +107,7 @@ export const projects = [
     url: "https://www.fritesfreak.com/",
     status: "Website project",
     color: "#627252",
+    backdrop: "/images/frites-checks.svg",
     headline: "Booking a Belgian fry truck for an Orange County event.",
     focus: "Hiring a food truck",
     intro:
@@ -131,6 +135,7 @@ export const projects = [
     url: "https://blossom-and-delight-iota.vercel.app/",
     status: "Website project",
     color: "#cfc0a5",
+    backdrop: "/images/botanical.svg",
     headline: "An event styling portfolio for Southern California hosts.",
     focus: "Finding a style for an event",
     intro:
@@ -158,6 +163,7 @@ export const projects = [
     url: "https://www.northarastudio.com/",
     status: "Website project",
     color: "#536454",
+    backdrop: "/images/folds.svg",
     headline: "A studio’s fixed-scope website packages, explained.",
     focus: "Comparing website packages",
     intro:

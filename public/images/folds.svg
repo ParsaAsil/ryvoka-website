@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660">
+  <defs>
+    <linearGradient id="rib">
+      <stop stop-color="#25372a"/><stop offset=".16" stop-color="#72826b"/><stop offset=".94" stop-color="#b4c2a5"/><stop offset="1" stop-color="#e4eadb"/>
+    </linearGradient>
+    <pattern id="slats" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <rect width="32" height="32" fill="url(#rib)"/>
+    </pattern>
+    <linearGradient id="shade" x2=".45" y2="1">
+      <stop stop-color="#1b3228" stop-opacity=".75"/><stop offset=".32" stop-color="#d8ecc0" stop-opacity=".18"/>
+      <stop offset=".68" stop-color="#13211a" stop-opacity=".8"/><stop offset="1" stop-color="#cedbba" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="660" fill="url(#slats)"/>
+  <rect width="900" height="660" fill="url(#shade)"/>
+</svg>

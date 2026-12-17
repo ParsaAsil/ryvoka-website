@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660">
+  <defs>
+    <pattern id="tile" width="144" height="144" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <rect width="144" height="144" fill="#a04529"/>
+      <g stroke="#edbb79" stroke-linejoin="round" stroke-width="2" fill="#873922">
+        <path d="M0 0H144V144H0Z"/>
+        <path d="M0 0L42 0 72 30 102 0H144V42L114 72 144 102V144H102L72 114 42 144H0V102L30 72 0 42Z" fill="#b95733"/>
+        <path d="M72 12L90 30H114V54L132 72 114 90V114H90L72 132 54 114H30V90L12 72 30 54V30H54Z"/>
+        <path d="M72 31L84 60 113 72 84 84 72 113 60 84 31 72 60 60Z" fill="#c96839"/>
+        <path d="M0 35L35 0M109 0L144 35M0 109L35 144M109 144L144 109"/>
+        <circle cx="72" cy="72" r="6" fill="#f1bf7e"/>
+      </g>
+    </pattern>
+  </defs>
+  <path fill="url(#tile)" d="M0 0H900V660H0Z"/>
+</svg>

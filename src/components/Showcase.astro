@@ -148,6 +148,10 @@ const features = [
     background: linear-gradient(90deg, #140903df, #14090365 54%, #14090322);
     z-index: -1;
   }
+  .backdrop {
+    transform: scale(1.12);
+    filter: blur(clamp(5px, 0.9cqw, 12px)) saturate(70%);
+  }
   .vip .backdrop {
     object-position: 65% 50%;
   }
@@ -163,7 +167,7 @@ const features = [
     background: repeating-radial-gradient(
       circle at 100% 50%,
       transparent 0 23px,
-      #99461218 24px 25px
+      #9946120c 24px 25px
     );
   }
   .switch:not([hidden]) {
