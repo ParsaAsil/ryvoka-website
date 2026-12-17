@@ -7,19 +7,14 @@ import { services } from "../../data/site";
   title="Website Design, Development, SEO & GEO Services | Ryvoka Houston"
   description="Explore Ryvoka's custom website design, development, SEO, generative engine optimization and website care services."
 >
-  <section class="page-intro wrap">
-    <p class="eyebrow">
-      <span class="status-dot"></span> Our services
-    </p>
-    <h1>
-      Build a better <em>online presence.</em>
-    </h1>
+  <section class="wrap page-intro">
+    <h1>Website services</h1>
     <p>
-      From the first design to technical implementation and search visibility,
-      our studio helps your website support the way your business grows.
+      Start with a new site, fix a booking flow or find out why a service page
+      is hard to find in search. Choose a service for examples from our work.
     </p>
   </section>
-  <section class="wrap services-page">
+  <section id="services" class="wrap services-page">
     {services.map((service, index) => (
       <a class="service-row" href={`/services/${service.slug}`}>
         <span class="service-index">0{index + 1}</span>

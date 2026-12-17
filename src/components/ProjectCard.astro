@@ -5,26 +5,34 @@ interface Props {
   priority?: boolean;
 }
 const { project, priority = false } = Astro.props;
+const cover =
+  project.slug === "eat-vatan"
+    ? "vatan-cover"
+    : project.slug === "vip-blacklane"
+      ? "vip-cover"
+      : null;
 ---
 
 <a class="project-card" href={`/work/${project.slug}`}>
   <div class="project-visual" style={`--project-color:${project.color}`}>
-    <div class="browser-frame">
-      <div class="browser-bar">
-        <i></i>
-        <i></i>
-        <i></i>
-        <span>{new URL(project.url).hostname.replace("www.", "")}</span>
-      </div>
+    {cover ? (
+      <>
+        <img
+          src={`/images/${cover}.webp`}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+        />
+        <span aria-hidden="true" class={cover}>
+          {cover === "vatan-cover" ? "VATAN" : "VIP BLACKLANE"}
+        </span>
+      </>
+    ) : (
       <img
         src={project.image}
         alt={project.alt}
-        width={project.width}
-        height={project.height}
         loading={priority ? "eager" : "lazy"}
-        decoding="async"
       />
-    </div>
+    )}
   </div>
   <div class="project-caption">
     <div>
@@ -37,7 +45,7 @@ const { project, priority = false } = Astro.props;
       ↗
     </span>
   </div>
-  {project.status !== "Live website" && (
+  {project.status === "In development" && (
     <p class="project-status">{project.status}</p>
   )}
 </a>

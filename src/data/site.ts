@@ -20,7 +20,7 @@ export const projects = [
     url: "https://www.eatvatan.com/",
     status: "Live website",
     color: "#5f3a33",
-    headline: "A digital home for a modern taste of Persia.",
+    headline: "Persian small plates and table reservations in Newport Beach.",
     intro:
       "Vatan tells the story of Persian cuisine through a contemporary dining experience in Newport Beach. Its website brings the restaurant’s atmosphere, menu and reservation journey together.",
     deliverables: [
@@ -30,8 +30,6 @@ export const projects = [
     ],
     approach:
       "The experience gives the food and cultural story room to breathe. Clear navigation connects visitors to the menu, reservations, events and practical information about visiting.",
-    outcome:
-      "The website is live and presents the restaurant’s identity, menu and reservation options in one place. Explore the published experience to see the work firsthand.",
   },
   {
     slug: "vip-blacklane",
@@ -45,7 +43,7 @@ export const projects = [
     url: "https://www.vipblacklane.com/",
     status: "Live website",
     color: "#333337",
-    headline: "A first-class experience, from the first click.",
+    headline: "From comparing the fleet to booking a ride in Los Angeles.",
     intro:
       "VIP Blacklane offers premium chauffeur transportation. Its website makes the service, vehicles and booking journey easy to discover online.",
     deliverables: [
@@ -55,8 +53,6 @@ export const projects = [
     ],
     approach:
       "The visual language reflects premium transportation, with strong service imagery and a direct path to booking. Information about services, pricing and vehicles is organized around the questions a rider may have.",
-    outcome:
-      "The published website connects visitors with the brand, its transportation offerings and ride booking options. See the website for the current experience.",
   },
   {
     slug: "shandez-persian-grill",
@@ -70,7 +66,7 @@ export const projects = [
     url: "https://www.shandezpersiangrill.com/",
     status: "In development",
     color: "#c2b29b",
-    headline: "A digital table for a Houston neighborhood favorite.",
+    headline: "Pickup, delivery and catering for a Houston grill.",
     intro:
       "Shandez Persian Grill is a Houston restaurant serving charcoal-grilled kabobs and Persian food. We are developing its website around the everyday needs of guests.",
     deliverables: [
@@ -80,8 +76,6 @@ export const projects = [
     ],
     approach:
       "The design uses food photography, clear menu navigation and convenient links to ordering. The website is being developed to help guests explore the restaurant and plan their visit.",
-    outcome:
-      "This project is in development. The current preview shows the direction of the design and the restaurant’s online experience.",
   },
   {
     slug: "fritesfreak",
@@ -95,7 +89,7 @@ export const projects = [
     url: "https://www.fritesfreak.com/",
     status: "Website project",
     color: "#627252",
-    headline: "A colorful online home for a Belgian fry obsession.",
+    headline: "Booking a Belgian fry truck for an Orange County event.",
     intro:
       "Frites Freak is an Orange County food truck with a bold identity, a distinctive menu and an event catering offering.",
     deliverables: [
@@ -105,8 +99,6 @@ export const projects = [
     ],
     approach:
       "The site brings the food truck’s energetic personality to the screen, with prominent booking and menu journeys for visitors planning an event.",
-    outcome:
-      "Explore the published website to see the current design, menu presentation and booking experience.",
   },
   {
     slug: "blossom-and-delight",
@@ -120,7 +112,7 @@ export const projects = [
     url: "https://blossom-and-delight-iota.vercel.app/",
     status: "Website project",
     color: "#cfc0a5",
-    headline: "A quiet, refined presence for intimate celebrations.",
+    headline: "An event styling portfolio for Southern California hosts.",
     intro:
       "Blossom & Delight offers luxury table design and event styling across Southern California.",
     deliverables: [
@@ -130,7 +122,6 @@ export const projects = [
     ],
     approach:
       "The site uses a considered visual direction and provides a path from service exploration and portfolio browsing to an event inquiry.",
-    outcome: "Visit the public project to explore its current presentation.",
   },
   {
     slug: "northara-studio",
@@ -144,7 +135,7 @@ export const projects = [
     url: "https://www.northarastudio.com/",
     status: "Website project",
     color: "#536454",
-    headline: "A clear digital presence for a digital services studio.",
+    headline: "A studio’s fixed-scope website packages, explained.",
     intro:
       "Northara Studio offers professional online presence packages for small businesses.",
     deliverables: [
@@ -154,8 +145,6 @@ export const projects = [
     ],
     approach:
       "A restrained visual direction supports clear package information, process explanation and examples of the studio’s work.",
-    outcome:
-      "Explore the current website to see its public service and portfolio presentation.",
   },
 ];
 
@@ -164,8 +153,8 @@ export const services = [
     slug: "web-design",
     name: "Web design",
     short:
-      "Thoughtful experiences that make your business easy to understand and choose.",
-    headline: "A website that feels like your business.",
+      "Page layouts, navigation and mobile design for new sites and redesigns.",
+    headline: "Plan the pages your customers need",
     intro:
       "A good website makes it easy for customers to understand what you offer, see why they should trust you and take the next step. We design around those decisions.",
     deliverables: [
@@ -183,9 +172,8 @@ export const services = [
   {
     slug: "web-development",
     name: "Web development",
-    short:
-      "Fast, reliable websites with the functionality your customers need.",
-    headline: "Built to work beautifully.",
+    short: "Online orders, booking systems and quote forms.",
+    headline: "Booking, ordering and custom website features",
     intro:
       "We turn a clear design into a practical website, with responsive layouts, purposeful interactions and integrations that support your day-to-day business.",
     deliverables: [
@@ -203,8 +191,8 @@ export const services = [
   {
     slug: "seo",
     name: "Search engine optimization",
-    short: "Help the right people discover your business through search.",
-    headline: "Be found by people already looking for you.",
+    short: "Technical audits, local search and service pages.",
+    headline: "Help customers find your services on Google",
     intro:
       "Search engine optimization helps search engines discover your website and understand the services it offers. We focus on technical structure, useful content and the search needs of your customers.",
     deliverables: [
@@ -222,8 +210,8 @@ export const services = [
   {
     slug: "geo",
     name: "Generative engine optimization",
-    short: "Make your expertise easier to discover in AI-powered search.",
-    headline: "Be discoverable where search is going.",
+    short: "Clear answers to customer questions in AI search.",
+    headline: "How AI search describes your business",
     intro:
       "Generative engine optimization, or GEO, focuses on making your business and expertise clear to search systems that generate answers. It builds on strong SEO and useful, credible website content.",
     deliverables: [
@@ -241,8 +229,8 @@ export const services = [
   {
     slug: "website-care",
     name: "Website care",
-    short: "Keep the website useful, current and ready for your next stage.",
-    headline: "A website that grows along with you.",
+    short: "Menu changes, page updates and regular technical checks.",
+    headline: "Keeping your website up to date",
     intro:
       "Your website needs ongoing attention as your services, content and customers evolve. Ryvoka can help you plan updates and ongoing technical support.",
     deliverables: [

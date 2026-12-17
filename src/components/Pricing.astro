@@ -3,7 +3,7 @@ const packages = [
   {
     name: "Launch",
     price: "$1,290",
-    description: "A focused presence for a new or growing business.",
+    description: "One page for a business that needs calls or inquiries.",
     items: [
       "One focused page",
       "Responsive layout",
@@ -14,7 +14,8 @@ const packages = [
   {
     name: "Grow",
     price: "$1,990",
-    description: "Room to tell your story and turn interest into inquiries.",
+    description:
+      "Separate pages for your services, past work and booking options.",
     items: [
       "Up to six pages",
       "Custom design and development",
@@ -24,8 +25,9 @@ const packages = [
   },
   {
     name: "Scale",
-    price: "$3,290+",
-    description: "A custom website with more pages or specialized needs.",
+    price: "$3,290",
+    description:
+      "A larger site with custom features such as an online booking workflow.",
     items: [
       "Custom project scope",
       "Advanced functionality and integrations",
@@ -36,31 +38,67 @@ const packages = [
 ];
 ---
 
-<div class="pricing-grid">
-  {packages.map((plan, index) => (
-    <article class:list={["price-card", { featured: index === 1 }]}>
-      <h3>{plan.name}</h3>
+{packages.map((plan) => (
+  <article class="estimate">
+    <div>
+      <h2>{plan.name}</h2>
       <p>{plan.description}</p>
-      <div class="price">
-        <small>Starting at</small>
-        <strong>{plan.price}</strong>
-      </div>
-      <ul>
-        {plan.items.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-      <a
-        class="button"
-        href={`/contact?project=${encodeURIComponent(plan.name)}`}
-      >
-        Discuss this project <span aria-hidden="true">↗</span>
+    </div>
+    <ul>
+      {plan.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <div>
+      <span>From {plan.price}</span>
+      <a class="text-link" href={"/contact?project=" + plan.name}>
+        Ask about {plan.name} ↗
       </a>
-    </article>
-  ))}
-</div>
+    </div>
+  </article>
+))}
 <p class="pricing-note">
-  Starting estimates for website builds. Final pricing depends on the agreed
-  project scope, content, integrations and third-party costs. Ongoing SEO, GEO
-  and care are scoped separately.
+  Third-party fees may apply. Ongoing SEO, GEO and website care are quoted
+  separately.
 </p>
+<style>
+  .estimate {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 7%;
+    align-items: start;
+    padding-block: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .estimate h2 {
+    font-size: clamp(38px, 4vw, 64px);
+  }
+  .estimate p {
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 36ch;
+  }
+  .estimate ul {
+    margin: 0;
+    line-height: 1.9;
+    padding-left: 1em;
+  }
+  .estimate li::marker {
+    color: #ad4021;
+  }
+  .estimate span {
+    display: block;
+    font-size: clamp(24px, 2.5vw, 42px);
+    letter-spacing: -0.05em;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 760px) {
+    .estimate {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .estimate span {
+      margin-bottom: 5px;
+    }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { services, site } from "../../data/site";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects, services, site } from "../../data/site";
 export function getStaticPaths() {
   return services.map((service) => ({
     params: { slug: service.slug },
@@ -8,6 +9,36 @@ export function getStaticPaths() {
   }));
 }
 const { service } = Astro.props;
+const examples = {
+  "web-design": [
+    "eat-vatan",
+    "What does dinner here feel like?",
+    "At Vatan, a guest can explore the restaurant’s story and small plates before choosing a date. The reservation link is visible from the opening screen.",
+  ],
+  "web-development": [
+    "vip-blacklane",
+    "What does a rider need before booking?",
+    "A passenger comparing airport rides can check the fleet and pricing first. A returning customer can go straight to booking from the main navigation.",
+  ],
+  seo: [
+    "shandez-persian-grill",
+    "Where can I order Persian food in Houston?",
+    "A restaurant page can answer that search with menu items, hours, an address and pickup options. See how those details fit together in our Shandez project.",
+  ],
+  geo: [
+    "fritesfreak",
+    "Can I book a food truck for a wedding in Orange County?",
+    "Frites Freak names the events it serves, describes its menu and identifies its service area. Those details give search tools specific facts to draw on when answering a question like this.",
+  ],
+  "website-care": [
+    "eat-vatan",
+    "What happens when dinner hours change?",
+    "Guests may check the homepage, the contact page or a booking link. A useful maintenance check follows each path and makes sure the hours agree.",
+  ],
+};
+const [slug, question, example] =
+  examples[service.slug as keyof typeof examples];
+const project = projects.find((item) => item.slug === slug)!;
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -41,6 +72,14 @@ const schema = {
       Discuss your project <span aria-hidden="true">↗</span>
     </a>
   </section>
+  <section class="wrap section studio-section">
+    <ProjectCard project={project} />
+    <div>
+      <p class="eyebrow">From our work</p>
+      <h2>{question}</h2>
+      <p class="section-copy">{example}</p>
+    </div>
+  </section>
   <section class="service-detail section wrap">
     <p class="eyebrow">What we can help with</p>
     <div class="deliverable-list">
@@ -55,7 +94,7 @@ const schema = {
   <section class="section wrap detail-grid">
     <div>
       <p class="eyebrow">How we work</p>
-      <h2>A considered approach.</h2>
+      <h2>Working with Ryvoka</h2>
     </div>
     <div class="long-copy">
       <p>{service.process}</p>

@@ -55,12 +55,10 @@ const { project } = Astro.props;
       </ul>
     </aside>
     <div class="long-copy">
-      <h2>{project.headline}</h2>
+      <h2>About {project.name}</h2>
       <p>{project.intro}</p>
       <h3>The experience</h3>
       <p>{project.approach}</p>
-      <h3>Project status</h3>
-      <p>{project.outcome}</p>
       <a href={project.url} class="text-link" target="_blank" rel="noopener">
         Explore the website ↗
       </a>

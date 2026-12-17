@@ -5,19 +5,20 @@ import { site } from "../data/site";
 
 <footer class="footer">
   <div class="wrap">
-    <div class="footer-top">
-      <div>
-        <p class="eyebrow">
-          <span class="status-dot"></span> Ready when you are
-        </p>
-        <h2>
-          Let's make something <em>worth finding.</em>
-        </h2>
+    {Astro.url.pathname !== "/contact" && (
+      <div class="footer-top">
+        <div>
+          <h2>Talk with Parsa</h2>
+          <p>
+            Send your website and one thing you’d like to improve, or tell me
+            what you’re opening.
+          </p>
+        </div>
+        <a class="button button-accent" href="/contact">
+          Get in touch ↗
+        </a>
       </div>
-      <a class="button button-accent" href="/contact">
-        Start a conversation <span aria-hidden="true">↗</span>
-      </a>
-    </div>
+    )}
     <div class="footer-bottom">
       <div>
         <Brand light />

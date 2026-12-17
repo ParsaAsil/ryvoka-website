@@ -1,0 +1,248 @@
+---
+import { projects } from "../data/site";
+const features = [
+  {
+    slug: "eat-vatan",
+    cover: "vatan",
+    summary: "A menu made for sharing, with a table reservation one tap away.",
+  },
+  {
+    slug: "vip-blacklane",
+    cover: "vip",
+    summary:
+      "Compare vehicles, check prices and book a chauffeur for an airport pickup.",
+  },
+  {
+    slug: "shandez-persian-grill",
+    cover: null,
+    summary:
+      "In development in Houston. Guests can check today’s hours and choose pickup or delivery.",
+  },
+].map((feature) => ({
+  ...feature,
+  project: projects.find((p) => p.slug === feature.slug)!,
+}));
+---
+
+<section class="wrap" aria-label="Featured websites">
+  <div class="showcase" aria-live="polite">
+    {features.map(({ project, cover, summary }, i) => (
+      <a
+        class="feature"
+        href={"/work/" + project.slug}
+        hidden={i !== 0}
+        style={"background-color:" + project.color}
+      >
+        {cover && (
+          <img
+            class="backdrop"
+            src={"/images/" + cover + "-cover.webp"}
+            alt=""
+            loading={i ? "lazy" : "eager"}
+          />
+        )}
+        <div class="feature-copy">
+          <p>{project.location}</p>
+          <h2>{project.name}</h2>
+          <p>{summary}</p>
+          <span>View project ↗</span>
+        </div>
+        <div class="screens">
+          <img
+            class="desktop"
+            src={project.image}
+            alt={project.alt}
+            loading={i ? "lazy" : "eager"}
+            fetchpriority={i ? "auto" : "high"}
+          />
+          {cover && (
+            <img
+              class="phone"
+              alt=""
+              src={"/images/" + cover + "-mobile.webp"}
+              loading={i ? "lazy" : "eager"}
+            />
+          )}
+        </div>
+      </a>
+    ))}
+  </div>
+  <div class="caption">
+    <div class="controls" hidden>
+      <button aria-label="Previous project">←</button>
+      <span>1 / {features.length}</span>
+      <button aria-label="Next project">→</button>
+    </div>
+    <a class="text-link" href="/work">
+      All projects ({projects.length}) ↗
+    </a>
+  </div>
+</section>
+<script>
+  const controls = document.querySelector<HTMLElement>(".controls");
+  if (controls) {
+    const slides = document.querySelectorAll<HTMLElement>(".feature");
+    let active = 0;
+    controls.hidden = false;
+    controls.querySelectorAll("button").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        slides[active].hidden = true;
+        active = (active + (index ? 1 : -1) + slides.length) % slides.length;
+        slides[active].hidden = false;
+        controls.querySelector("span")!.textContent =
+          active + 1 + " / " + slides.length;
+      });
+    });
+  }
+</script>
+<style>
+  .feature:not([hidden]) {
+    display: grid;
+    grid-template-columns: 37% 63%;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 4.4% 5%;
+    color: white;
+    border-radius: 5px;
+  }
+  .backdrop,
+  .feature::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .feature::before {
+    content: "";
+    background: linear-gradient(90deg, #120905e8, #17090197 44%, #24100a18);
+    z-index: -1;
+  }
+  .feature-copy {
+    padding-right: 10%;
+  }
+  .feature-copy p:first-child {
+    font-size: 14px;
+  }
+  .feature-copy h2 {
+    font-size: clamp(40px, 5vw, 84px);
+    margin: 16px 0;
+    line-height: 1;
+  }
+  .feature-copy p:last-of-type {
+    max-width: 31ch;
+    font-size: clamp(16px, 1.2vw, 20px);
+    text-wrap: pretty;
+  }
+  .feature-copy span {
+    display: inline-block;
+    margin-top: 30px;
+    border-bottom: 1px solid;
+    padding-bottom: 3px;
+  }
+  .screens {
+    position: relative;
+    aspect-ratio: 1.72;
+    display: flex;
+    align-items: center;
+  }
+  .desktop {
+    width: 82%;
+    margin-left: auto;
+    border-radius: 6px;
+    outline: 1px solid #ffffff54;
+    box-shadow: 0 14px 44px #0007;
+    transition: transform 0.5s;
+  }
+  .desktop:only-child {
+    margin: auto;
+  }
+  .phone {
+    position: absolute;
+    left: 5%;
+    bottom: -3%;
+    width: 24%;
+    border-radius: 14% / 7%;
+    border: 5px solid #161411;
+    outline: 1px solid #ffffff70;
+    box-shadow: 0 14px 28px #0006;
+    transition: transform 0.5s;
+  }
+  .feature:hover .phone {
+    transform: translateY(-3%);
+  }
+  .feature:hover .desktop {
+    transform: translateY(-1%);
+  }
+  .caption,
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .caption {
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  .controls span {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .controls button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 27px;
+    width: 40px;
+    height: 44px;
+  }
+  .controls button:hover {
+    color: #aa3516;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .screens {
+      animation: lift 0.5s ease-out;
+    }
+  }
+  @keyframes lift {
+    from {
+      transform: translateY(10px);
+    }
+  }
+  @media (max-width: 760px) {
+    .feature:not([hidden]) {
+      grid-template-columns: 1fr;
+      padding: 8% 6%;
+      gap: 32px;
+    }
+    .screens {
+      grid-row: 1;
+    }
+    .feature-copy {
+      padding: 0;
+    }
+    .feature-copy h2 {
+      font-size: 36px;
+      margin: 6px 0 10px;
+    }
+    .feature-copy p:last-of-type {
+      max-width: none;
+    }
+    .feature-copy span {
+      margin-top: 15px;
+    }
+    .feature::before {
+      background: linear-gradient(0deg, #130b08f5, #10090999 62%, #0001);
+    }
+    .phone {
+      border-width: 3px;
+    }
+    .controls:not([hidden]) {
+      gap: 5px;
+    }
+  }
+</style>
