@@ -1,0 +1,65 @@
+---
+import Brand from "./Brand.astro";
+const path = Astro.url.pathname;
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "Studio" },
+  { href: "/pricing", label: "Pricing" },
+];
+---
+
+<header class="header wrap">
+  <Brand />
+  <button
+    class="menu-toggle"
+    aria-expanded="false"
+    aria-controls="site-navigation"
+    aria-label="Open navigation"
+  >
+    <span></span>
+    <span></span>
+  </button>
+  <nav id="site-navigation" aria-label="Main navigation">
+    {links.map(({ href, label }) => (
+      <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+        {label}
+      </a>
+    ))}
+    <a class="mobile-contact" href="/contact">
+      Contact
+    </a>
+  </nav>
+  <a class="header-contact" href="/contact">
+    Let's talk <span aria-hidden="true">↗</span>
+  </a>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#site-navigation");
+  if (toggle && nav) {
+    function close() {
+      toggle!.setAttribute("aria-expanded", "false");
+      toggle!.setAttribute("aria-label", "Open navigation");
+      nav!.classList.remove("open");
+    }
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      if (open) close();
+      else {
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-label", "Close navigation");
+        nav.classList.add("open");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        close();
+        toggle.focus();
+      }
+    });
+  }
+</script>

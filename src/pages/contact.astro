@@ -1,0 +1,169 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, services } from "../data/site";
+const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
+---
+
+<Base
+  title="Contact Ryvoka | Free Website Review in Houston"
+  description="Talk directly with Parsa at Ryvoka about website design, development, SEO or GEO. Request a free website review or discuss a new project."
+>
+  <section class="wrap contact-layout">
+    <div class="contact-intro">
+      <p class="eyebrow">
+        <span class="status-dot"></span> Start a conversation
+      </p>
+      <h1>
+        Let's talk <em>about your website.</em>
+      </h1>
+      <p>
+        Tell us a little about your business and what you'd like to improve.
+        Parsa will be your point of contact.
+      </p>
+      <div class="contact-direct">
+        <a href={`mailto:${site.email}`}>{site.email} ↗</a>
+        <a href={site.phoneHref}>{site.phone} ↗</a>
+        <p>Houston, Texas · In-person meetings available</p>
+      </div>
+    </div>
+    <div class="contact-panel">
+      <h2>Tell us about your project.</h2>
+      <p>
+        {inquiryEndpoint
+          ? "Share a few details and we’ll be in touch."
+          : "Share the details below to prepare an email to our studio."}
+      </p>
+      <form
+        id="inquiry"
+        action={inquiryEndpoint || `mailto:${site.email}`}
+        method={inquiryEndpoint ? "post" : "get"}
+        data-endpoint={inquiryEndpoint || ""}
+      >
+        <label for="name">
+          Your name <span>*</span>
+        </label>
+        <input
+          id="name"
+          name="name"
+          autocomplete="name"
+          required
+          maxlength="120"
+        />
+        <label for="email">
+          Email address <span>*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+        />
+        <label for="business">Business name</label>
+        <input
+          id="business"
+          name="business"
+          autocomplete="organization"
+          maxlength="160"
+        />
+        <label for="website">Existing website (optional)</label>
+        <input
+          type="text"
+          id="website"
+          name="website"
+          autocomplete="url"
+          placeholder="www.example.com"
+          maxlength="300"
+        />
+        <label for="project">What can we help you with?</label>
+        <select id="project" name="project">
+          <option>Website review</option>
+          {services.map((service) => (
+            <option>{service.name}</option>
+          ))}
+          <option>Launch</option>
+          <option>Grow</option>
+          <option>Scale</option>
+          <option>Other / not sure</option>
+        </select>
+        <label for="details">
+          Tell us about your goals <span>*</span>
+        </label>
+        <textarea
+          id="details"
+          name="details"
+          rows="4"
+          required
+          maxlength="4000"
+        ></textarea>
+        <button class="button button-accent" type="submit">
+          {inquiryEndpoint ? "Send inquiry" : "Prepare inquiry email"}{" "}
+          <span aria-hidden="true">↗</span>
+        </button>
+        <p class="form-status" role="status"></p>
+      </form>
+      <p class="form-note">
+        {!inquiryEndpoint &&
+          "Your email app opens with the information you enter. Send it when you’re ready. "}
+        <a href="/privacy">Privacy</a>
+      </p>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#inquiry");
+  const select = document.querySelector<HTMLSelectElement>("#project");
+  const parameter = new URLSearchParams(location.search).get("project");
+  if (
+    select &&
+    parameter &&
+    Array.from(select.options).some((option) => option.value === parameter)
+  )
+    select.value = parameter;
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const status = form.querySelector<HTMLElement>(".form-status");
+    const button = form.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    if (form.dataset.endpoint) {
+      if (button) button.disabled = true;
+      if (status) status.textContent = "Sending your inquiry…";
+      try {
+        const response = await fetch(form.dataset.endpoint, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error("Inquiry failed");
+        form.reset();
+        if (status)
+          status.textContent =
+            "Your inquiry was sent. Thank you for getting in touch!";
+      } catch {
+        if (status)
+          status.textContent =
+            "Your inquiry could not be sent. Please try again or email us directly.";
+      } finally {
+        if (button) button.disabled = false;
+      }
+      return;
+    }
+    const subject = `Ryvoka inquiry — ${data.get("project")}`;
+    const body = [
+      "Name: " + data.get("name"),
+      "Email: " + data.get("email"),
+      "Business: " + data.get("business"),
+      "Website: " + data.get("website"),
+      "Service: " + data.get("project"),
+      "",
+      String(data.get("details")),
+    ].join("\n");
+    location.href = `mailto:ryvokastudio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (status)
+      status.textContent =
+        "Your email draft is ready to open. You can also email us directly.";
+  });
+</script>

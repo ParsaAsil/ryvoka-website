@@ -1,0 +1,66 @@
+---
+const packages = [
+  {
+    name: "Launch",
+    price: "$1,290",
+    description: "A focused presence for a new or growing business.",
+    items: [
+      "One focused page",
+      "Responsive layout",
+      "Contact and call actions",
+      "Foundational SEO",
+    ],
+  },
+  {
+    name: "Grow",
+    price: "$1,990",
+    description: "Room to tell your story and turn interest into inquiries.",
+    items: [
+      "Up to six pages",
+      "Custom design and development",
+      "Booking or quote integration planning",
+      "Search-friendly structure",
+    ],
+  },
+  {
+    name: "Scale",
+    price: "$3,290+",
+    description: "A custom website with more pages or specialized needs.",
+    items: [
+      "Custom project scope",
+      "Advanced functionality and integrations",
+      "Content and search strategy planning",
+      "Launch and handoff",
+    ],
+  },
+];
+---
+
+<div class="pricing-grid">
+  {packages.map((plan, index) => (
+    <article class:list={["price-card", { featured: index === 1 }]}>
+      <h3>{plan.name}</h3>
+      <p>{plan.description}</p>
+      <div class="price">
+        <small>Starting at</small>
+        <strong>{plan.price}</strong>
+      </div>
+      <ul>
+        {plan.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <a
+        class="button"
+        href={`/contact?project=${encodeURIComponent(plan.name)}`}
+      >
+        Discuss this project <span aria-hidden="true">↗</span>
+      </a>
+    </article>
+  ))}
+</div>
+<p class="pricing-note">
+  Starting estimates for website builds. Final pricing depends on the agreed
+  project scope, content, integrations and third-party costs. Ongoing SEO, GEO
+  and care are scoped separately.
+</p>

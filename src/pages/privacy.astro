@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
+---
+
+<Base
+  title="Privacy | Ryvoka"
+  description="Information about how Ryvoka's website inquiry process works and how to contact the studio."
+>
+  <section class="page-intro wrap">
+    <p class="eyebrow">Website privacy</p>
+    <h1>
+      Privacy<span class="accent">.</span>
+    </h1>
+    <p>
+      The current website provides information about Ryvoka and offers contact
+      options.
+    </p>
+  </section>
+  <section class="section wrap long-copy privacy-copy">
+    <h2>Project inquiries</h2>
+    <p>
+      {inquiryEndpoint
+        ? "The inquiry form submits your contact information, project details and message to the studio so we can respond to your request."
+        : "The inquiry form prepares a message in your own email application. Your inquiry reaches Ryvoka when you send that email."}{" "}
+      You can contact us directly at{" "}
+      <a href="mailto:ryvokastudio@gmail.com">ryvokastudio@gmail.com</a>.
+    </p>
+    <h2>External websites</h2>
+    <p>
+      Our portfolio includes links to third-party websites. Those websites have
+      their own practices and privacy information.
+    </p>
+    <h2>Questions</h2>
+    <p>
+      If you have questions about information you share with us, contact Ryvoka
+      using the email address above.
+    </p>
+  </section>
+</Base>

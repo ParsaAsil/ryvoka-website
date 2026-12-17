@@ -1,0 +1,43 @@
+---
+import { projects } from "../data/site";
+interface Props {
+  project: (typeof projects)[number];
+  priority?: boolean;
+}
+const { project, priority = false } = Astro.props;
+---
+
+<a class="project-card" href={`/work/${project.slug}`}>
+  <div class="project-visual" style={`--project-color:${project.color}`}>
+    <div class="browser-frame">
+      <div class="browser-bar">
+        <i></i>
+        <i></i>
+        <i></i>
+        <span>{new URL(project.url).hostname.replace("www.", "")}</span>
+      </div>
+      <img
+        src={project.image}
+        alt={project.alt}
+        width={project.width}
+        height={project.height}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </div>
+  </div>
+  <div class="project-caption">
+    <div>
+      <h3>{project.name}</h3>
+      <p>
+        {project.industry} · {project.location}
+      </p>
+    </div>
+    <span class="round-arrow" aria-hidden="true">
+      ↗
+    </span>
+  </div>
+  {project.status !== "Live website" && (
+    <p class="project-status">{project.status}</p>
+  )}
+</a>

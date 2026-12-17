@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+const steps = [
+  {
+    title: "Discovery",
+    text: "We meet and learn about your business, your customers, your website and the outcomes you want.",
+  },
+  {
+    title: "Scope and proposal",
+    text: "We recommend a project plan and agree on deliverables, pricing and timing before the work moves forward.",
+  },
+  {
+    title: "Design and development",
+    text: "We plan key pages, develop the design and build the website. Your feedback helps guide the work.",
+  },
+  {
+    title: "Review and launch",
+    text: "We review your site on common devices, test agreed customer journeys and prepare the site for launch.",
+  },
+  {
+    title: "Support and improvement",
+    text: "After launch, we discuss maintenance, analytics and search visibility based on your chosen scope.",
+  },
+];
+---
+
+<Base
+  title="Our Website Design Process | Ryvoka"
+  description="Learn how Ryvoka works with businesses from website discovery and project scope through design, development, launch and ongoing care."
+>
+  <section class="page-intro wrap">
+    <p class="eyebrow">
+      <span class="status-dot"></span> How we work
+    </p>
+    <h1>
+      A clear path from <em>idea to launch.</em>
+    </h1>
+    <p>
+      You'll work directly with Parsa, with support from the Ryvoka team. Here's
+      how we approach a website project.
+    </p>
+  </section>
+  <section class="wrap section deliverable-list">
+    {steps.map((step, index) => (
+      <div>
+        <span>0{index + 1}</span>
+        <div>
+          <h2>{step.title}</h2>
+          <p>{step.text}</p>
+        </div>
+      </div>
+    ))}
+  </section>
+</Base>

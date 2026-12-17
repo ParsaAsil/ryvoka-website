@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects } from "../../data/site";
+---
+
+<Base
+  title="Selected Website Projects | Ryvoka"
+  description="Explore Ryvoka's website projects across hospitality, transportation and other businesses in Houston and California."
+>
+  <section class="page-intro wrap">
+    <p class="eyebrow">
+      <span class="status-dot"></span> Our work
+    </p>
+    <h1>
+      Built around <em>real businesses.</em>
+    </h1>
+    <p>
+      Every business has a different story and a different set of customer
+      needs. Explore some of the websites we have worked on.
+    </p>
+  </section>
+  <section
+    class="wrap section work-grid portfolio-page"
+    aria-label="Project portfolio"
+  >
+    {projects.map((project, index) => (
+      <ProjectCard project={project} priority={index < 2} />
+    ))}
+  </section>
+</Base>

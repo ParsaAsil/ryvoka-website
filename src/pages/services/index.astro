@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import { services } from "../../data/site";
+---
+
+<Base
+  title="Website Design, Development, SEO & GEO Services | Ryvoka Houston"
+  description="Explore Ryvoka's custom website design, development, SEO, generative engine optimization and website care services."
+>
+  <section class="page-intro wrap">
+    <p class="eyebrow">
+      <span class="status-dot"></span> Our services
+    </p>
+    <h1>
+      Build a better <em>online presence.</em>
+    </h1>
+    <p>
+      From the first design to technical implementation and search visibility,
+      our studio helps your website support the way your business grows.
+    </p>
+  </section>
+  <section class="wrap services-page">
+    {services.map((service, index) => (
+      <a class="service-row" href={`/services/${service.slug}`}>
+        <span class="service-index">0{index + 1}</span>
+        <div>
+          <h2>{service.name}</h2>
+          <p>{service.short}</p>
+        </div>
+        <span class="round-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+    ))}
+  </section>
+</Base>
