@@ -40,6 +40,11 @@ const examples = {
 const [slug, question, example] =
   examples[service.slug as keyof typeof examples];
 const project = projects.find((item) => item.slug === slug)!;
+const pricing = service.slug.startsWith("web-")
+  ? "/pricing"
+  : service.slug === "website-care"
+    ? "/pricing#care-cost"
+    : "/pricing#search-cost";
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -74,6 +79,12 @@ const schema = {
       <span aria-hidden="true">
         <Arrow />
       </span>
+    </a>
+    <a class="text-link cost" href={pricing}>
+      {pricing === "/pricing"
+        ? "Compare website packages"
+        : "How pricing works"}{" "}
+      <Arrow direction="right" />
     </a>
   </section>
   <section class="wrap section studio-section">
@@ -123,3 +134,9 @@ const schema = {
     </div>
   </section>
 </Base>
+<style>
+  .cost {
+    display: flex;
+    min-height: 44px;
+  }
+</style>

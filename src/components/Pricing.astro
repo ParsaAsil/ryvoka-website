@@ -74,9 +74,7 @@ const options = [
     <a href={"#" + plan.name.toLowerCase()}>
       <b>{plan.name}</b>
       <span>{plan.scope}</span>
-      <span>
-        From {plan.price} <Arrow direction="down" />
-      </span>
+      <span>Starting at {plan.price}</span>
     </a>
   ))}
 </nav>
@@ -164,7 +162,7 @@ const options = [
       </div>
       <div class="copy">
         <p class="price">
-          From <strong>{plan.price}</strong>
+          Starting at <strong>{plan.price}</strong>
         </p>
         <p class="description">{plan.description}</p>
         <ul>
@@ -216,7 +214,7 @@ const options = [
           <div class="match-title">
             <h3>{option.name}</h3>
             <span>
-              {option.price === "Free" ? "Free" : "From " + option.price}
+              {option.price === "Free" ? "Free" : "Starting at " + option.price}
             </span>
           </div>
           <p>{option.example}</p>
@@ -246,14 +244,26 @@ const options = [
     }
     .jump a {
       display: grid;
-      grid-template-columns: 1fr 1.65fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 4px;
-      min-height: 50px;
+      padding: 12px 0;
       border-bottom: 1px solid var(--line);
-      font-size: clamp(12px, 3.4vw, 16px);
+      font-size: clamp(14px, 3.6vw, 16px);
+    }
+    .jump b {
+      font-size: 1.1em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .jump span:nth-child(2) {
+      grid-column: 1;
+      color: var(--muted);
+      font-size: 0.95em;
     }
     .jump span:last-child {
+      grid-column: 2;
+      grid-row: 1 / 3;
       color: #943719;
       font-weight: 650;
     }

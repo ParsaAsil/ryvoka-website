@@ -1,6 +1,7 @@
 ---
 import Arrow from "./Arrow.astro";
 import Brand from "./Brand.astro";
+import { site } from "../data/site";
 const path = Astro.url.pathname;
 const links = [
   { href: "/", label: "Home" },
@@ -33,12 +34,19 @@ const links = [
         {label}
       </a>
     ))}
-    <a class="mobile-contact" href="/contact">
+    <a
+      class="mobile-contact"
+      href="/contact"
+      aria-current={path === "/contact" ? "page" : undefined}
+    >
       Contact
     </a>
   </nav>
-  <a class="header-contact" href="/contact">
-    <span>Let's talk</span>
+  <a
+    class="header-contact"
+    href={path === "/contact" ? site.phoneHref : "/contact"}
+  >
+    <span>{path === "/contact" ? "Call Parsa" : "Let's talk"}</span>
     <Arrow />
   </a>
 </header>
@@ -60,6 +68,7 @@ const links = [
         nav.classList.add("open");
       }
     });
+    matchMedia("(max-width: 800px)").addEventListener("change", close);
     function dismiss(event: Event) {
       if (
         event.target instanceof Node &&

@@ -1,0 +1,59 @@
+---
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<svg
+  width="100%"
+  aria-hidden="true"
+  viewBox="0 0 54 54"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.9"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {slug === "web-design" && (
+    <g transform="rotate(-8 27 27)">
+      <rect x="4" y="9" width="42" height="33" rx="4" fill="#ffcb9f" />
+      <path d="M4 18H46M10 14h1m4 0h1M11 25h16M11 31h10" />
+      <path fill="#fa673c" d="M30 25l19 11-8 1 4 8-5 2-4-8-6 5z" />
+    </g>
+  )}
+  {slug === "seo" && (
+    <g>
+      <path d="M32 34l13 14 4-4-14-14" fill="#fa673c" />
+      <circle cx="22" cy="21" r="16" fill="#fad597" />
+      <path d="M12 24l7-7 5 5 7-8m-6 0h6v6" />
+    </g>
+  )}
+  {slug === "website-care" && (
+    <g>
+      <path fill="#ffc4a3" d="M26 5q8 6 19 7-1 26-19 36Q8 38 7 12q11-1 19-7z" />
+      <path d="M16 25l7 7 13-15" stroke-width="3" />
+    </g>
+  )}
+
+  {slug === "web-development" && (
+    <g transform="rotate(7 27 27)">
+      <rect x="5" y="8" width="44" height="37" rx="5" fill="#c4d6ae" />
+      <path d="M5 17h44M11 12h1m4 0h1M19 24l-7 6 7 6m16-12 7 6-7 6m-5-14-6 16" />
+    </g>
+  )}
+  {slug === "geo" && (
+    <g transform="rotate(-6 27 27)">
+      <path
+        fill="#c9c9ee"
+        d="M12 8h29q6 0 6 6v19q0 6-6 6H25L13 48v-9q-7 0-7-6V14q0-6 6-6z"
+      />
+      <path d="M14 18h24M14 24h20M14 30h13" />
+    </g>
+  )}
+</svg>
+<style>
+  svg {
+    display: block;
+  }
+</style>

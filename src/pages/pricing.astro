@@ -37,11 +37,14 @@ import Pricing from "../components/Pricing.astro";
           flag any separate fees for tools like booking software.
         </p>
       </details>
-      <details>
+      <details id="search-cost">
         <summary>How much does SEO or GEO cost?</summary>
         <p>
           We quote search work separately after reviewing your website, the
           services you want to promote and your local competition.
+          <a class="text-link" href="/contact?project=Website%20review">
+            Start with a free site review <Arrow />
+          </a>
         </p>
       </details>
       <details>
@@ -52,12 +55,40 @@ import Pricing from "../components/Pricing.astro";
           reviewing your tools.
         </p>
       </details>
+      <details id="care-cost">
+        <summary>What if I only need website updates?</summary>
+        <p>
+          Send us your site and the changes you have in mind. We quote updates
+          separately from new builds.{" "}
+          <a class="text-link" href="/contact?project=Website%20care">
+            Ask about website care <Arrow />
+          </a>
+        </p>
+      </details>
     </div>
   </section>
 </Base>
+<script>
+  function openPricingAnswer() {
+    const answer = document.getElementById(location.hash.slice(1));
+    if (!(answer instanceof HTMLDetailsElement)) return;
+    answer.open = true;
+    answer.querySelector("summary")?.focus({ preventScroll: true });
+    answer.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  openPricingAnswer();
+  window.addEventListener("hashchange", openPricingAnswer);
+</script>
 <style>
+  .faq details {
+    scroll-margin-top: 24px;
+  }
+  .faq a {
+    display: flex;
+  }
+
   .pricing-page {
-    padding-bottom: 0;
+    padding-block: 0;
   }
   .detail-grid {
     border: 0;
@@ -90,7 +121,7 @@ import Pricing from "../components/Pricing.astro";
     content: "−";
   }
   .faq p {
-    margin: 12px 0 0;
+    margin: 0 0 18px;
   }
   @media (max-width: 760px) {
     .detail-grid {

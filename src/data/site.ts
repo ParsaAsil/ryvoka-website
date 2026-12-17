@@ -190,7 +190,7 @@ export const services = [
     deliverables: [
       "Website strategy and page planning",
       "Custom visual design and responsive layouts",
-      "Customer journeys, calls to action and content structure",
+      "Clear paths to booking, ordering or asking for a quote",
       "Redesigns for websites that have outgrown their first version",
     ],
     process:
@@ -213,7 +213,7 @@ export const services = [
       "Launch checks and domain handoff",
     ],
     process:
-      "We choose the technical approach based on what your website needs, review the working site with you and test its key customer journeys before launch.",
+      "We map out what happens after a customer clicks. Before launch, we test the whole process with you, from filling out the form to receiving the request.",
     question: "Can you build custom functionality?",
     answer:
       "Yes. We can discuss booking flows, forms, content management and integrations. The required features and ongoing responsibilities are agreed in the project scope.",
@@ -225,15 +225,15 @@ export const services = [
     short: "Help customers find your services when they search nearby.",
     headline: "Help customers find your services on Google",
     intro:
-      "Search engine optimization helps search engines discover your website and understand the services it offers. We focus on technical structure, useful content and the search needs of your customers.",
+      "We check whether Google can read your pages and whether they explain what you do, where you work and how to reach you.",
     deliverables: [
-      "Technical SEO and crawlability review",
+      "Checks for pages Google can’t reach",
       "Page titles, descriptions and internal linking",
       "Service-page content and local search strategy",
       "Search visibility and performance measurement",
     ],
     process:
-      "We review your website and the search opportunities relevant to your business, prioritize improvements and establish a measurement baseline before evaluating progress.",
+      "We look at which searches bring people to your site today. Then we fix the pages customers struggle to find and compare clicks and inquiries over time.",
     question: "How quickly will SEO work?",
     answer:
       "The timing depends on competition, the website’s current visibility and the improvements needed. We can agree on a measurement plan and review progress as search engines discover and process changes.",
@@ -246,12 +246,12 @@ export const services = [
       "Make your services, location and pricing easier for AI tools to understand.",
     headline: "How AI search describes your business",
     intro:
-      "Generative engine optimization, or GEO, focuses on making your business and expertise clear to search systems that generate answers. It builds on strong SEO and useful, credible website content.",
+      "We check what AI search tools say about your business and compare it with your actual services, hours and policies. Then we fix gaps on your site.",
     deliverables: [
       "Checks for conflicting names, locations and service information",
       "Content structured around real customer questions",
-      "Crawlability and accurate structured data where relevant",
-      "AI search discovery and referral measurement planning",
+      "Checks that search tools can read your business details",
+      "A plan to track visits from AI search tools",
     ],
     process:
       "We start with questions your customers ask. We check the answers against your published pages, correct gaps with you and revisit the same questions over time.",
@@ -268,9 +268,9 @@ export const services = [
       "When hours, menus or services change, we update the relevant pages and check the links and forms customers use.",
     deliverables: [
       "Content and page updates",
-      "Technical maintenance planning",
+      "A schedule for software updates",
       "Performance and website health review",
-      "Ongoing improvement opportunities",
+      "Testing contact forms and booking links",
     ],
     process:
       "We agree on what support your website requires, how requests are handled and which services are included before setting up a care plan.",

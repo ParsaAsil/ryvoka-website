@@ -284,7 +284,7 @@ em {
   gap: 12px;
   margin-top: 19px;
 }
-.project-caption h3 {
+.project-caption h2 {
   font-size: clamp(21px, 2.1vw, 31px);
   line-height: 1.15;
 }
@@ -547,10 +547,12 @@ em {
   margin-top: 20px;
 }
 .faq details {
-  padding: 19px 0;
+  padding: 0;
   border-bottom: 1px solid var(--line);
 }
 .faq summary {
+  padding-block: 19px;
+  min-height: 48px;
   cursor: pointer;
   font-size: 21px;
   font-weight: 550;
@@ -632,6 +634,21 @@ em {
   min-height: 48px;
   padding: 12px;
   border-radius: 3px;
+}
+.contact-panel select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 52px;
+  line-height: 1.35;
+  padding-right: 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right 19px center,
+    right 13px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
 }
 .contact-panel textarea {
   resize: vertical;
@@ -948,19 +965,6 @@ em {
   }
   .contact-panel h2 {
     font-size: 30px;
-  }
-  .contact-panel select {
-    appearance: none;
-    height: 50px;
-    padding-right: 36px;
-    background-image:
-      linear-gradient(45deg, transparent 50%, currentColor 50%),
-      linear-gradient(135deg, currentColor 50%, transparent 50%);
-    background-position:
-      right 19px center,
-      right 13px center;
-    background-size: 6px 6px;
-    background-repeat: no-repeat;
   }
   .contact-panel :is(input, textarea, select) {
     font-size: 16px;

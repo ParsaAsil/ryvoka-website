@@ -13,7 +13,7 @@ const { project, priority = false } = Astro.props;
   <SitePreview project={project} priority={priority} />
   <a class="project-caption" href={`/work/${project.slug}`}>
     <div>
-      <h3>{project.name}</h3>
+      <h2>{project.name}</h2>
       <p>
         {project.industry} · {project.location}
       </p>
