@@ -1,4 +1,5 @@
 ---
+import Arrow from "../../components/Arrow.astro";
 import Base from "../../layouts/Base.astro";
 import { services, projects } from "../../data/site";
 import Phone from "../../components/Phone.astro";
@@ -68,7 +69,8 @@ const examples = [
         <div class="answer">
           <p>{copy}</p>
           <a class="text-link" href={"/services/" + service.slug}>
-            Explore {service.label ?? service.name.toLowerCase()} →
+            Explore {service.label ?? service.name.toLowerCase()}{" "}
+            <Arrow direction="right" />
           </a>
           <a
             class="sample"
@@ -85,7 +87,10 @@ const examples = [
               <Phone src={work.mobile} priority={i === 0} />
             </span>
             <span class="cap">
-              {work.name} <span aria-hidden="true">↗</span>
+              {work.name}{" "}
+              <span aria-hidden="true">
+                <Arrow />
+              </span>
             </span>
           </a>
         </div>
@@ -94,7 +99,7 @@ const examples = [
     <div class="fallback">
       <p>Already have a website?</p>
       <a class="button button-accent" href="/contact?project=Website%20review">
-        Get a free review ↗
+        Get a free review <Arrow />
       </a>
     </div>
   </section>
@@ -107,10 +112,10 @@ const examples = [
         help you decide what to keep.
       </p>
       <a class="text-link" href="/pricing">
-        Compare prices →
+        Compare prices <Arrow direction="right" />
       </a>
       <a class="text-link" href="/contact?project=Website%20review">
-        Free website review ↗
+        Free website review <Arrow />
       </a>
     </div>
   </section>

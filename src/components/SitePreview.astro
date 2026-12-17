@@ -1,4 +1,5 @@
 ---
+import Arrow from "./Arrow.astro";
 import Phone from "./Phone.astro";
 import type { projects } from "../data/site";
 interface Props {
@@ -56,9 +57,13 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     <div class="spread">
       <div class="toolbar">
         <div class="browse" hidden>
-          <button aria-label="Previous project">←</button>
+          <button aria-label="Previous project">
+            <Arrow direction="left" />
+          </button>
           <span></span>
-          <button aria-label="Next project">→</button>
+          <button aria-label="Next project">
+            <Arrow direction="right" />
+          </button>
         </div>
         <form method="dialog">
           <button aria-label="Close preview" autofocus>
@@ -93,7 +98,7 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
           <span class="desktop-view">
             <span class="bar" aria-hidden="true">
               <i></i>
-              {address} ↗
+              {address} <Arrow />
             </span>
             <img
               src={project.image}
@@ -139,15 +144,22 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
         <p class="summary">{project.preview}</p>
         <div class="links">
           <a href={project.url} target="_blank" rel="noopener">
-            Visit website ↗
+            Visit website <Arrow />
           </a>
-          {!detailed && <a href={`/work/${project.slug}`}>Project details →</a>}
+          {!detailed && (
+            <a href={`/work/${project.slug}`}>
+              Project details <Arrow direction="right" />
+            </a>
+          )}
         </div>
         <a
           class="button button-accent"
           href={`/contact?project=New%20website&inspiredBy=${project.slug}`}
         >
-          Start a similar project <span aria-hidden="true">↗</span>
+          Start a similar project{" "}
+          <span aria-hidden="true">
+            <Arrow />
+          </span>
         </a>
       </div>
     </div>
@@ -612,8 +624,14 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
       height: 24px;
       font-size: 10px;
     }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 4px;
+    }
     .devices button {
-      height: 38px;
+      height: 46px;
       font-size: 13px;
       padding: 0 14px;
     }

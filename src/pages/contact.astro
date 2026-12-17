@@ -1,4 +1,5 @@
 ---
+import Arrow from "../components/Arrow.astro";
 import Base from "../layouts/Base.astro";
 import { site, services, projects } from "../data/site";
 const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
@@ -17,8 +18,12 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
         phone. I’ll tell you what I’d fix first.
       </p>
       <div class="contact-direct">
-        <a href={`mailto:${site.email}`}>{site.email} ↗</a>
-        <a href={site.phoneHref}>{site.phone} ↗</a>
+        <a href={`mailto:${site.email}`}>
+          {site.email} <Arrow />
+        </a>
+        <a href={site.phoneHref}>
+          {site.phone} <Arrow />
+        </a>
         <p>Houston, Texas · In-person meetings available</p>
       </div>
     </div>
@@ -97,7 +102,9 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
         ></textarea>
         <button class="button button-accent" type="submit">
           {inquiryEndpoint ? "Send inquiry" : "Open email app"}{" "}
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">
+            <Arrow />
+          </span>
         </button>
         {!inquiryEndpoint && (
           <button type="submit" id="copy" class="copy">

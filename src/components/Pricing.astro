@@ -1,4 +1,5 @@
 ---
+import Arrow from "./Arrow.astro";
 const packages = [
   {
     name: "Launch",
@@ -73,7 +74,9 @@ const options = [
     <a href={"#" + plan.name.toLowerCase()}>
       <b>{plan.name}</b>
       <span>{plan.scope}</span>
-      <span>From {plan.price} ↓</span>
+      <span>
+        From {plan.price} <Arrow direction="down" />
+      </span>
     </a>
   ))}
 </nav>
@@ -170,7 +173,10 @@ const options = [
           ))}
         </ul>
         <a class="button" href={"/contact?project=" + plan.name}>
-          Ask about {plan.name} <span aria-hidden="true">↗</span>
+          Ask about {plan.name}{" "}
+          <span aria-hidden="true">
+            <Arrow />
+          </span>
         </a>
       </div>
     </article>
@@ -215,7 +221,10 @@ const options = [
           </div>
           <p>{option.example}</p>
           <a class="button" href={option.href}>
-            {option.action} <span aria-hidden="true">↗</span>
+            {option.action}{" "}
+            <span aria-hidden="true">
+              <Arrow />
+            </span>
           </a>
         </div>
       </div>

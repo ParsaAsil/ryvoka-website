@@ -1,4 +1,5 @@
 ---
+import Arrow from "../components/Arrow.astro";
 import Phone from "../components/Phone.astro";
 import Base from "../layouts/Base.astro";
 import { site } from "../data/site";
@@ -29,7 +30,10 @@ import { site } from "../data/site";
         launch. I also work on your website alongside our team.
       </p>
       <a href="/contact" class="button button-accent">
-        Talk with me <span aria-hidden="true">↗</span>
+        Talk with me{" "}
+        <span aria-hidden="true">
+          <Arrow />
+        </span>
       </a>
     </div>
   </section>
@@ -54,7 +58,7 @@ import { site } from "../data/site";
         worth paying for.
       </p>
       <a class="text-link" href={site.phoneHref}>
-        Call {site.phone} ↗
+        Call {site.phone} <Arrow />
       </a>
     </div>
   </section>
@@ -87,7 +91,9 @@ import { site } from "../data/site";
           </p>
           <h3>“{question}”</h3>
           <p>{copy}</p>
-          <span>Project details →</span>
+          <span>
+            Project details <Arrow direction="right" />
+          </span>
         </div>
       </a>
     ))}
@@ -101,7 +107,7 @@ import { site } from "../data/site";
         working version on your own phone before we launch.
       </p>
       <a class="text-link" href="/process">
-        See how we work →
+        See how we work <Arrow direction="right" />
       </a>
     </div>
   </section>

@@ -1,4 +1,5 @@
 ---
+import Arrow from "../../components/Arrow.astro";
 import Base from "../../layouts/Base.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { projects, services, site } from "../../data/site";
@@ -58,7 +59,7 @@ const schema = {
 >
   <section class="page-intro wrap">
     <a href="/services" class="text-link">
-      ← All services
+      <Arrow direction="left" /> All services
     </a>
     <p class="eyebrow">
       <span class="status-dot"></span> {service.name}
@@ -69,7 +70,10 @@ const schema = {
       href={`/contact?project=${encodeURIComponent(service.name)}`}
       class="button button-accent"
     >
-      Discuss your project <span aria-hidden="true">↗</span>
+      Discuss your project{" "}
+      <span aria-hidden="true">
+        <Arrow />
+      </span>
     </a>
   </section>
   <section class="wrap section studio-section">
@@ -114,7 +118,7 @@ const schema = {
         </p>
       )}
       <a class="text-link" href="/process">
-        Learn about our process ↗
+        Learn about our process <Arrow />
       </a>
     </div>
   </section>

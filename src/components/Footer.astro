@@ -1,11 +1,12 @@
 ---
+import Arrow from "./Arrow.astro";
 import Brand from "./Brand.astro";
 import { site } from "../data/site";
 ---
 
-<footer class="footer">
+<footer class:list={["footer", { compact: Astro.url.pathname === "/" }]}>
   <div class="wrap">
-    {Astro.url.pathname !== "/contact" && (
+    {!["/contact", "/"].includes(Astro.url.pathname) && (
       <div class="footer-top">
         <div>
           <h2>Talk with Parsa</h2>
@@ -15,7 +16,7 @@ import { site } from "../data/site";
           </p>
         </div>
         <a class="button button-accent" href="/contact">
-          Get in touch ↗
+          Get in touch <Arrow />
         </a>
       </div>
     )}
@@ -45,3 +46,9 @@ import { site } from "../data/site";
     </div>
   </div>
 </footer>
+
+<style>
+  .footer.compact {
+    padding-top: 0;
+  }
+</style>

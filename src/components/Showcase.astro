@@ -1,21 +1,28 @@
 ---
+import Arrow from "./Arrow.astro";
 import Phone from "./Phone.astro";
 import { projects } from "../data/site";
 const features = [
   {
     slug: "eat-vatan",
     art: "vatan",
+    category: "Dining",
+    task: "Guests can browse the menu and reserve a table without calling.",
     summary:
       "Browse the menu and reserve a table at a Persian restaurant in Newport Beach.",
   },
   {
     slug: "vip-blacklane",
     art: "vip",
+    category: "Chauffeur",
+    task: "Travelers can compare cars and book an airport pickup.",
     summary: "Compare vehicles and book an airport pickup in Los Angeles.",
   },
   {
     slug: "shandez-persian-grill",
     art: "shandez",
+    category: "Takeout",
+    task: "Diners can order kabobs for pickup or delivery.",
     summary:
       "Explore the menu, order pickup or delivery, or plan catering in Houston.",
   },
@@ -27,7 +34,7 @@ const features = [
 
 <section class="wrap" aria-label="Featured websites">
   <div class="projects">
-    {features.map(({ project, art, summary }, i) => (
+    {features.map(({ project, art, summary, category, task }, i) => (
       <div class:list={["panel", art, { active: i === 0 }]}>
         {art !== "shandez" && (
           <img class="backdrop" src={"/images/" + art + "-cover.webp"} alt="" />
@@ -49,9 +56,13 @@ const features = [
           hidden={i !== 0}
         >
           <div class="feature-copy">
+            <div class="project-type">{category}</div>
             <h2>{project.name}</h2>
+            <p class="task">{task}</p>
             <p>{summary}</p>
-            <span>Project details ↗</span>
+            <span>
+              Project details <Arrow />
+            </span>
           </div>
           <div class="screens">
             <img
@@ -70,12 +81,19 @@ const features = [
   </div>
   <div class="caption">
     <div class="controls" hidden>
-      <button aria-label="Previous project">←</button>
-      <span aria-live="polite">1 / {features.length}</span>
-      <button aria-label="Next project">→</button>
+      <button aria-label="Previous project">
+        <Arrow direction="left" />
+      </button>
+      <span aria-live="polite">
+        <span class="sr-only">{features[0].project.name} </span>
+        <span class="count">1 / {features.length}</span>
+      </span>
+      <button aria-label="Next project">
+        <Arrow direction="right" />
+      </button>
     </div>
     <a class="text-link" href="/work">
-      All projects ({projects.length}) ↗
+      All projects ({projects.length}) <Arrow />
     </a>
   </div>
 </section>
@@ -87,6 +105,10 @@ const features = [
   if (controls && panels.length) {
     let active = 0;
     function show(index: number, focus = false) {
+      panels[0].parentElement!.style.setProperty(
+        "--enter",
+        index > active ? "18px" : "-18px",
+      );
       active = (index + panels.length) % panels.length;
       panels.forEach((panel, i) => {
         const selected = i === active;
@@ -98,14 +120,38 @@ const features = [
         link.hidden = !selected;
         if (selected && focus) link.focus({ preventScroll: true });
       });
-      controls!.querySelector("span")!.textContent =
+      controls!.querySelector(".count")!.textContent =
         active + 1 + " / " + panels.length;
+      controls!.querySelector(".sr-only")!.textContent =
+        panels[active].querySelector("h2")!.textContent + " ";
     }
     panels.forEach((panel, i) =>
       panel
         .querySelector("button")!
         .addEventListener("click", () => show(i, true)),
     );
+    const gallery = panels[0].parentElement!;
+    let origin: Touch | undefined;
+    gallery.addEventListener(
+      "touchstart",
+      (event) => {
+        origin =
+          event.touches.length === 1 && matchMedia("(max-width: 800px)").matches
+            ? event.touches[0]
+            : undefined;
+      },
+      { passive: true },
+    );
+    gallery.addEventListener("touchend", (event) => {
+      if (!origin) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - origin.clientX;
+      const dy = end.clientY - origin.clientY;
+      origin = undefined;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < 1.6 * Math.abs(dy)) return;
+      if (event.cancelable) event.preventDefault();
+      show(active + (dx < 0 ? 1 : -1));
+    });
     controls.hidden = false;
     controls
       .querySelectorAll("button")
@@ -115,6 +161,17 @@ const features = [
   }
 </script>
 <style>
+  .project-type,
+  .task {
+    display: none;
+  }
+  .sr-only {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
   .projects {
     display: flex;
     gap: 12px;
@@ -305,62 +362,141 @@ const features = [
   @media (max-width: 800px) {
     .projects {
       height: auto;
-      flex-direction: column;
-      gap: 7px;
+      display: block;
+      touch-action: pan-y pinch-zoom;
     }
-    .panel,
+    .panel:not(.active) {
+      display: none;
+    }
     .panel.active {
-      flex: auto;
-      border-radius: 12px;
+      border-radius: 18px;
       transition: none;
     }
-    .panel.active {
-      order: -1;
-    }
+
     .panel.active:not(.shandez):after {
-      background: linear-gradient(0deg, #100904eb, #1009049c 44%, #12090516);
+      background: linear-gradient(
+        95deg,
+        #160b08ed 0%,
+        #251409ac 43%,
+        #30110820 95%
+      );
+    }
+    .vip.active:not(.shandez):after {
+      background: linear-gradient(95deg, #081525fa, #14253abc 50%, #24334952);
     }
     .feature:not([hidden]) {
       width: 100%;
-      grid-template-columns: 1fr;
-      padding: 7%;
-      gap: 26px;
+      height: auto;
+      min-height: clamp(260px, 85cqw, 420px);
+      grid-template-columns: minmax(0, 1fr) 41%;
+      gap: 4%;
+      padding: 6%;
+      animation: none;
     }
     .screens {
-      grid-row: 1;
-      width: min(100%, 410px);
+      aspect-ratio: 719/1500;
+      width: min(100%, 178px);
       justify-self: center;
     }
+    .desktop {
+      display: none;
+    }
+    .phone {
+      inset: 0;
+      width: 100%;
+      transform: rotate(5deg);
+      box-shadow: 0 14px 24px #0006;
+    }
+    .feature:hover .phone {
+      transform: rotate(5deg);
+    }
     .feature-copy h2 {
-      font-size: 32px;
-      margin-bottom: 8px;
+      font-size: clamp(25px, 8.2cqw, 49px);
+      margin: 0 0 12px;
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+    .shandez h2 {
+      font-size: clamp(23px, 7cqw, 44px);
     }
     .feature-copy p {
-      max-width: 38ch;
+      display: none;
+    }
+    .feature-copy .task {
+      display: block;
+      line-height: 1.45;
+      font-size: clamp(14px, 3.95cqw, 18px);
+      max-width: 23ch;
+    }
+    .project-type {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(10px, 2.9cqw, 13px);
+      font-weight: 650;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .project-type:before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: #ffa872;
+    }
+    .shandez .project-type:before {
+      background: #9b3a14;
     }
     .feature-copy span {
-      margin-top: 12px;
+      margin-top: 18px;
+      padding: 6px 0 3px;
+      font-weight: 600;
+      font-size: clamp(13px, 3.7cqw, 16px);
     }
-    .switch:not([hidden]) {
-      padding: 12px 6%;
-      flex-direction: row;
+    @media (prefers-reduced-motion: no-preference) {
+      .active .screens {
+        animation: arrive 0.52s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+      }
+      .active .feature-copy {
+        animation: arrive 0.38s ease-out both;
+      }
     }
-    .switch span {
-      writing-mode: horizontal-tb;
-      transform: none;
-      font-size: 19px;
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateX(var(--enter, 0px)) translateY(6px);
+      }
     }
-    .switch b {
-      width: 30px;
-      height: 30px;
-      font-size: 21px;
+    .caption {
+      gap: 6px;
     }
-    .panel:not(.active):after {
-      background: #0009;
+    .caption a {
+      font-size: 14px;
+      gap: 6px;
     }
-
     .controls:not([hidden]) {
-      gap: 5px;
+      gap: 8px;
+    }
+    .controls button {
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      font-size: 20px;
+    }
+    .controls span {
+      font-size: 13px;
+    }
+    @media (max-width: 360px) {
+      .controls:not([hidden]) {
+        gap: 5px;
+      }
+      .caption a {
+        font-size: 13px;
+      }
     }
   }
 </style>

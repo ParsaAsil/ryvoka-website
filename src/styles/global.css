@@ -845,3 +845,141 @@ em {
     font-size: clamp(46px, 11vw, 77px);
   }
 }
+
+@media (max-width: 800px) {
+  .header .brand {
+    font-size: clamp(26px, 7.3vw, 32px);
+    gap: 6px;
+    min-height: 48px;
+  }
+  .header .brand-mark {
+    width: 1em;
+    height: 1em;
+  }
+  .header-contact {
+    min-height: 46px;
+    padding-inline: 15px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .menu-toggle {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-color: var(--line);
+    border-radius: 50%;
+  }
+  .menu-toggle span {
+    transition: transform 0.2s;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  .header nav {
+    padding: 6px 20px;
+    max-height: calc(100dvh - 86px);
+    overflow: auto;
+    border-radius: 16px;
+  }
+  .header nav a {
+    font-size: 18px;
+    padding: 14px 0;
+  }
+  .header nav a:last-child {
+    border: 0;
+  }
+  .header nav a[aria-current] {
+    color: #a43b1a;
+    text-decoration: none;
+  }
+  .section {
+    padding-block: 44px;
+  }
+  .text-link {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+  .footer-bottom > div a:not(.brand),
+  .colophon a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    width: fit-content;
+  }
+  .footer {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .page-intro,
+  .contact-layout {
+    padding-block: 36px 30px;
+  }
+  .page-intro h1:first-child,
+  .contact-intro h1 {
+    margin: 0 0 16px;
+  }
+  .page-intro p:not(.eyebrow),
+  .contact-intro > p:not(.eyebrow) {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .portfolio-page {
+    padding-top: 0;
+  }
+  .contact-direct {
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .contact-direct a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+  }
+  .contact-direct p {
+    margin-top: 10px;
+  }
+  .contact-panel {
+    border-radius: 16px;
+    padding: clamp(16px, 5vw, 28px);
+  }
+  .contact-panel h2 {
+    font-size: 30px;
+  }
+  .contact-panel select {
+    appearance: none;
+    height: 50px;
+    padding-right: 36px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      right 19px center,
+      right 13px center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  .contact-panel :is(input, textarea, select) {
+    font-size: 16px;
+    min-width: 0;
+  }
+  .contact-layout > *,
+  .detail-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .page-intro h1,
+  .chapter h1 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  .header-contact {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+}
