@@ -1,4 +1,5 @@
 ---
+import { site } from "../data/site";
 import Base from "../layouts/Base.astro";
 import Pricing from "../components/Pricing.astro";
 ---
@@ -7,11 +8,13 @@ import Pricing from "../components/Pricing.astro";
   title="Website Design Pricing & Project Estimates | Ryvoka Houston"
   description="Explore Ryvoka's website project starting estimates for Houston businesses, plus custom quotes for SEO, GEO and website care."
 >
-  <section class="page-intro wrap">
-    <h1>Website pricing</h1>
+  <section class="wrap chapter">
+    <h1>
+      Website <em>pricing.</em>
+    </h1>
     <p>
-      Use the examples below to estimate your budget. We’ll agree on the pages,
-      features and price before work begins.
+      Compare three starting points. We’ll confirm the pages, features and total
+      price with you before work begins.
     </p>
   </section>
   <section class="wrap section pricing-page">
@@ -19,43 +22,84 @@ import Pricing from "../components/Pricing.astro";
   </section>
   <section class="wrap section detail-grid">
     <div>
-      <h2>Questions about cost?</h2>
-      <p>
-        Tell us what your business needs, and we'll help you understand the next
-        step.
-      </p>
+      <h2>Pricing questions</h2>
+      <p>Call Parsa to talk through what belongs in your quote.</p>
+      <a class="text-link" href={site.phoneHref}>
+        {site.phone} ↗
+      </a>
     </div>
     <div class="faq">
       <details>
         <summary>What is included in my quote?</summary>
         <p>
-          Your proposal describes the agreed pages, features, deliverables,
-          timeline and cost. Additional third-party fees, if applicable, are
-          discussed separately.
+          We list the pages, features, timeline and total project cost. We also
+          flag any separate fees for tools like booking software.
         </p>
       </details>
       <details>
         <summary>How much does SEO or GEO cost?</summary>
         <p>
-          Search work varies depending on your site, competition and goals. We
-          discuss the scope and measurement plan, then provide specific pricing.
+          We quote search work separately after reviewing your website, the
+          services you want to promote and your local competition.
         </p>
       </details>
       <details>
-        <summary>What if I already have a website?</summary>
+        <summary>Does Grow include a custom booking system?</summary>
         <p>
-          We can review your existing website and discuss whether a redesign,
-          technical improvements or a new website makes sense.
-        </p>
-      </details>
-      <details>
-        <summary>Can I get a website review first?</summary>
-        <p>
-          Yes. Share your website and tell us what concerns you. A review can
-          help us identify practical opportunities before you decide whether to
-          start a project.
+          Grow includes planning for a booking or quote form. If you need a
+          custom booking system built, we’ll price the integration after
+          reviewing your tools.
         </p>
       </details>
     </div>
   </section>
 </Base>
+<style>
+  .pricing-page {
+    padding-bottom: 0;
+  }
+  .detail-grid {
+    border: 0;
+    padding-block: clamp(44px, 6vw, 88px);
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .detail-grid h2 {
+    font-size: clamp(36px, 3.6vw, 52px);
+  }
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+  .faq summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: clamp(17px, 1.5vw, 21px);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary:after {
+    content: "+";
+    color: #a43b1a;
+    font: 400 27px/1 var(--body);
+  }
+  .faq details[open] summary:after {
+    content: "−";
+  }
+  .faq p {
+    margin: 12px 0 0;
+  }
+  @media (max-width: 760px) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  .detail-grid p {
+    color: var(--muted);
+    margin: 16px 0;
+  }
+</style>

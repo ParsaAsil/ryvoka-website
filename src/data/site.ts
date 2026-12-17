@@ -205,7 +205,7 @@ export const services = [
     short: "Online orders, booking systems and quote forms.",
     headline: "Booking, ordering and custom website features",
     intro:
-      "We turn a clear design into a practical website, with responsive layouts, purposeful interactions and integrations that support your day-to-day business.",
+      "We build the parts of your site that take a customer from a button to a confirmed booking, a submitted quote request or an order.",
     deliverables: [
       "Mobile-friendly website development",
       "Booking, inquiry and other agreed integrations",
@@ -248,16 +248,16 @@ export const services = [
     intro:
       "Generative engine optimization, or GEO, focuses on making your business and expertise clear to search systems that generate answers. It builds on strong SEO and useful, credible website content.",
     deliverables: [
-      "Website and entity clarity review",
+      "Checks for conflicting names, locations and service information",
       "Content structured around real customer questions",
       "Crawlability and accurate structured data where relevant",
       "AI search discovery and referral measurement planning",
     ],
     process:
-      "We identify the questions customers ask, evaluate the site’s public information and improve the clarity, evidence and accessibility of relevant content. We establish representative queries for monitoring over time.",
+      "We start with questions your customers ask. We check the answers against your published pages, correct gaps with you and revisit the same questions over time.",
     question: "Can GEO guarantee inclusion in ChatGPT or Google AI answers?",
     answer:
-      "Visibility is determined by the search platforms, and results change over time. GEO can improve the information and accessibility that support discovery, with progress tracked through appropriate measurement.",
+      "No. Each platform decides which sources to show. We can make your information easier to find and monitor referrals when the source is available.",
   },
   {
     slug: "website-care",
@@ -265,7 +265,7 @@ export const services = [
     short: "Menu changes, page updates and regular technical checks.",
     headline: "Keeping your website up to date",
     intro:
-      "Your website needs ongoing attention as your services, content and customers evolve. Ryvoka can help you plan updates and ongoing technical support.",
+      "When hours, menus or services change, we update the relevant pages and check the links and forms customers use.",
     deliverables: [
       "Content and page updates",
       "Technical maintenance planning",

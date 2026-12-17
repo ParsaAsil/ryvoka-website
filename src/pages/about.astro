@@ -1,49 +1,285 @@
 ---
+import Phone from "../components/Phone.astro";
 import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
 ---
 
 <Base
   title="About Ryvoka | Houston Website Design Studio"
-  description="Meet Ryvoka, a Houston-based digital studio led by Parsa and supported by a collaborative team serving businesses locally and across the US."
+  description="Meet Parsa, your point of contact at Ryvoka. Work with our Houston web design studio in person or remotely across the US."
 >
-  <section class="wrap section studio-section">
-    <div class="long-copy">
-      <h1>Hi, I’m Parsa.</h1>
-      <p>
-        I’m the person you’ll speak with at Ryvoka. I also work on your website
-        with our team here in Houston.
-      </p>
-      <p>
-        If you’re nearby, we can meet in person. We also work remotely with
-        clients across the US, including restaurants, event designers and a
-        chauffeur service in California.
-      </p>
-      <a class="text-link" href="/contact">
-        Arrange a conversation ↗
-      </a>
-    </div>
+  <section class="wrap skyline">
     <img
-      class="city"
       src="/images/houston.webp"
       alt="Downtown Houston at sunset"
+      fetchpriority="high"
     />
+    <div class="place">
+      <span>Ryvoka Studio</span>
+      <span>
+        Houston, TX <time id="houston"></time>
+      </span>
+    </div>
+    <div class="hello">
+      <h1>
+        Hi, I’m <em>Parsa.</em>
+      </h1>
+      <p>
+        I’ll be your point of contact from our first conversation through
+        launch. I also work on your website alongside our team.
+      </p>
+      <a href="/contact" class="button button-accent">
+        Talk with me <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
-  <section class="wrap section detail-grid">
-    <h2>Our first meeting</h2>
+  <section class="wrap section meeting">
+    <div>
+      <p class="eyebrow">
+        <span class="status-dot"></span>Our first meeting
+      </p>
+      <h2>
+        What do people <em>call to ask?</em>
+      </h2>
+    </div>
     <div class="long-copy">
       <p>
-        Bring a question your customers ask all the time. For a restaurant it
-        might be “Can I order ahead?” For a driver it might be “Will all our
-        luggage fit?”
+        That’s where I like to start. If you’re in Houston, we can meet in
+        person and walk through your site on a phone. Outside Houston, we can do
+        the same thing over a video call.
       </p>
       <p>
-        We’ll look at how someone finds that answer on your site and what they
-        have to do next. That gives us a place to start when we plan the pages,
-        features and budget.
+        Bring one question you hear all the time. We’ll see how easily a new
+        customer can find the answer, then decide which pages and features are
+        worth paying for.
+      </p>
+      <a class="text-link" href={site.phoneHref}>
+        Call {site.phone} ↗
+      </a>
+    </div>
+  </section>
+  <section class="wrap stories" aria-label="Customer questions in our work">
+    {[
+      [
+        "Can I order ahead?",
+        "Shandez Persian Grill",
+        "Houston, TX",
+        "shandez-persian-grill",
+        "shandez",
+        "The menu and order button sit together so a guest can choose a dish and arrange pickup.",
+      ],
+      [
+        "Which car should I book?",
+        "VIP Blacklane",
+        "Los Angeles, CA",
+        "vip-blacklane",
+        "vip",
+        "Riders can compare the fleet before they enter their trip details.",
+      ],
+    ].map(([question, name, location, slug, image, copy]) => (
+      <a href={"/work/" + slug}>
+        <div class="phone">
+          <Phone src={"/images/" + image + "-mobile.webp"} />
+        </div>
+        <div>
+          <p>
+            {name} · {location}
+          </p>
+          <h3>“{question}”</h3>
+          <p>{copy}</p>
+          <span>Project details →</span>
+        </div>
+      </a>
+    ))}
+  </section>
+  <section class="wrap section detail-grid">
+    <h2>From a question to a working site</h2>
+    <div class="long-copy">
+      <p>
+        I’ll put the pages, features, timing and price in a proposal. Once we
+        agree, our team designs and builds the site with you. You’ll try a
+        working version on your own phone before we launch.
       </p>
       <a class="text-link" href="/process">
-        See the full process ↗
+        See how we work →
       </a>
     </div>
   </section>
 </Base>
+<script>
+  const clock = document.querySelector<HTMLTimeElement>("#houston")!;
+  const format = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  function updateClock() {
+    const now = new Date();
+    clock.dateTime = now.toISOString();
+    clock.textContent = format.format(now);
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+</script>
+<style>
+  .skyline {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(110px, 14vw, 220px);
+    margin-top: 26px;
+    padding: clamp(25px, 4vw, 65px);
+    border-radius: 18px;
+    overflow: hidden;
+    color: #fffaf0;
+    background: #24251f;
+  }
+  .skyline img,
+  .skyline:after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+    z-index: -2;
+  }
+  .skyline:after {
+    content: "";
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #131510d9, transparent 95%),
+      linear-gradient(#171510be, transparent 34%, #16140fa6);
+  }
+  .place {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  time {
+    margin-left: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  h1 {
+    font-size: clamp(65px, 9vw, 146px);
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+  h1 em {
+    font-size: 1.1em;
+    color: #ffbd91;
+  }
+  .hello p {
+    max-width: 44ch;
+    font-size: clamp(18px, 1.55vw, 24px);
+    line-height: 1.5;
+    margin: 22px 0 28px;
+    text-wrap: pretty;
+  }
+  .meeting {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7%;
+  }
+  .meeting h2 {
+    font-size: clamp(47px, 6vw, 92px);
+    margin-top: 20px;
+    max-width: 12ch;
+  }
+  .meeting em {
+    color: #a43b1a;
+    display: block;
+  }
+  .stories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: clamp(62px, 8vw, 112px);
+  }
+  .stories a {
+    display: flex;
+    align-items: center;
+    gap: 6%;
+    background: #eadfcf;
+    padding: 5%;
+    border-radius: 15px;
+  }
+  .stories a:nth-child(2) {
+    color: var(--bg);
+    background: #242c30;
+  }
+  .stories .phone {
+    flex: 0 0 30%;
+    border-radius: 16.5% / 7.91%;
+    box-shadow: 0 7px 15px #0003;
+    transition: transform 0.4s;
+  }
+  .stories a:hover .phone {
+    transform: rotate(-3deg);
+  }
+  .stories p:first-child {
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .stories h3 {
+    font: italic clamp(32px, 3.2vw, 56px)/1.04 var(--serif);
+    letter-spacing: -0.025em;
+    margin: 16px 0;
+  }
+  .stories span {
+    display: inline-block;
+    margin-top: 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+  }
+  @media (max-width: 960px) {
+    .stories {
+      grid-template-columns: 1fr;
+    }
+    .stories .phone {
+      max-width: 120px;
+    }
+  }
+  @media (max-width: 760px) {
+    .meeting {
+      display: block;
+    }
+    .meeting h2 {
+      margin-bottom: 25px;
+    }
+    .skyline {
+      margin-top: 14px;
+      padding: 22px 18px;
+      gap: 135px;
+    }
+    .place {
+      font-size: 13px;
+    }
+    .place span:last-child {
+      text-align: right;
+    }
+    time {
+      display: block;
+    }
+    .skyline:after {
+      background: linear-gradient(
+        #171510dc,
+        transparent 19%,
+        #151510c9 47%,
+        #151510ee
+      );
+    }
+    h1 {
+      font-size: 15vw;
+    }
+    .stories p,
+    .stories span {
+      font-size: 14px;
+    }
+  }
+</style>
