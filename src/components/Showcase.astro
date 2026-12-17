@@ -3,20 +3,20 @@ import { projects } from "../data/site";
 const features = [
   {
     slug: "eat-vatan",
-    cover: "vatan",
-    summary: "A menu made for sharing, with a table reservation one tap away.",
+    art: "vatan",
+    summary:
+      "Browse the menu and reserve a table at a Persian restaurant in Newport Beach.",
   },
   {
     slug: "vip-blacklane",
-    cover: "vip",
-    summary:
-      "Compare vehicles, check prices and book a chauffeur for an airport pickup.",
+    art: "vip",
+    summary: "Compare vehicles and book an airport pickup in Los Angeles.",
   },
   {
     slug: "shandez-persian-grill",
-    cover: null,
+    art: "shandez",
     summary:
-      "In development in Houston. Guests can check today’s hours and choose pickup or delivery.",
+      "A Houston restaurant’s pickup and delivery site. Currently in development.",
   },
 ].map((feature) => ({
   ...feature,
@@ -25,52 +25,60 @@ const features = [
 ---
 
 <section class="wrap" aria-label="Featured websites">
-  <div class="showcase" aria-live="polite">
-    {features.map(({ project, cover, summary }, i) => (
-      <a
-        class="feature"
-        href={"/work/" + project.slug}
-        hidden={i !== 0}
-        style={"background-color:" + project.color}
-      >
-        {cover && (
-          <img
-            class="backdrop"
-            src={"/images/" + cover + "-cover.webp"}
-            alt=""
-            loading={i ? "lazy" : "eager"}
-          />
-        )}
-        <div class="feature-copy">
-          <p>{project.location}</p>
-          <h2>{project.name}</h2>
-          <p>{summary}</p>
-          <span>View project ↗</span>
-        </div>
-        <div class="screens">
-          <img
-            class="desktop"
-            src={project.image}
-            alt={project.alt}
-            loading={i ? "lazy" : "eager"}
-            fetchpriority={i ? "auto" : "high"}
-          />
-          {cover && (
+  <div class="projects">
+    {features.map(({ project, art, summary }, i) => (
+      <div class:list={["panel", art, { active: i === 0 }]}>
+        <img
+          class="backdrop"
+          src={
+            art === "shandez" ? project.image : "/images/" + art + "-cover.webp"
+          }
+          alt=""
+        />
+        <button
+          class="switch"
+          aria-label={"Show " + project.name}
+          aria-expanded={i === 0}
+          aria-controls={project.slug}
+          hidden={i === 0}
+        >
+          <span>{project.name}</span>
+          <b aria-hidden="true">+</b>
+        </button>
+        <a
+          class="feature"
+          id={project.slug}
+          href={"/work/" + project.slug}
+          hidden={i !== 0}
+        >
+          <div class="feature-copy">
+            <h2>{project.name}</h2>
+            <p>{summary}</p>
+            <span>View project ↗</span>
+          </div>
+          <div class="screens">
             <img
-              class="phone"
-              alt=""
-              src={"/images/" + cover + "-mobile.webp"}
-              loading={i ? "lazy" : "eager"}
+              class="desktop"
+              src={project.image}
+              alt={project.alt}
+              fetchpriority={i ? "auto" : "high"}
             />
-          )}
-        </div>
-      </a>
+            {art !== "shandez" && (
+              <img
+                class="phone"
+                alt=""
+                src={"/images/" + art + "-mobile.webp"}
+              />
+            )}
+          </div>
+        </a>
+      </div>
     ))}
   </div>
   <div class="caption">
     <div class="controls" hidden>
       <button aria-label="Previous project">←</button>
-      <span>1 / {features.length}</span>
+      <span aria-live="polite">1 / {features.length}</span>
       <button aria-label="Next project">→</button>
     </div>
     <a class="text-link" href="/work">
@@ -80,35 +88,61 @@ const features = [
 </section>
 <script>
   const controls = document.querySelector<HTMLElement>(".controls");
-  if (controls) {
-    const slides = document.querySelectorAll<HTMLElement>(".feature");
+  const panels = Array.from(
+    document.querySelectorAll<HTMLElement>(".projects .panel"),
+  );
+  if (controls && panels.length) {
     let active = 0;
-    controls.hidden = false;
-    controls.querySelectorAll("button").forEach((button, index) => {
-      button.addEventListener("click", () => {
-        slides[active].hidden = true;
-        active = (active + (index ? 1 : -1) + slides.length) % slides.length;
-        slides[active].hidden = false;
-        controls.querySelector("span")!.textContent =
-          active + 1 + " / " + slides.length;
+    function show(index: number, focus = false) {
+      active = (index + panels.length) % panels.length;
+      panels.forEach((panel, i) => {
+        const selected = i === active;
+        const button = panel.querySelector("button")!;
+        const link = panel.querySelector("a")!;
+        panel.classList.toggle("active", selected);
+        button.hidden = selected;
+        button.setAttribute("aria-expanded", String(selected));
+        link.hidden = !selected;
+        if (selected && focus) link.focus({ preventScroll: true });
       });
-    });
+      controls!.querySelector("span")!.textContent =
+        active + 1 + " / " + panels.length;
+    }
+    panels.forEach((panel, i) =>
+      panel
+        .querySelector("button")!
+        .addEventListener("click", () => show(i, true)),
+    );
+    controls.hidden = false;
+    controls
+      .querySelectorAll("button")
+      .forEach((button, i) =>
+        button.addEventListener("click", () => show(active + (i ? 1 : -1))),
+      );
   }
 </script>
 <style>
-  .feature:not([hidden]) {
-    display: grid;
-    grid-template-columns: 37% 63%;
-    align-items: center;
+  .projects {
+    display: flex;
+    gap: 12px;
+    height: clamp(390px, 34vw, 545px);
+    container-type: inline-size;
+  }
+  .panel {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 4.4% 5%;
+    flex: 0 0 9%;
+    border-radius: 18px;
+    background: #21150e;
     color: white;
-    border-radius: 5px;
+    transition: flex-basis 0.6s cubic-bezier(0.2, 0.7, 0.18, 1);
+  }
+  .panel.active {
+    flex-basis: calc(82% - 24px);
   }
   .backdrop,
-  .feature::before {
+  .panel:after {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -116,30 +150,91 @@ const features = [
     object-fit: cover;
     z-index: -2;
   }
-  .feature::before {
+  .panel:after {
     content: "";
-    background: linear-gradient(90deg, #120905e8, #17090197 44%, #24100a18);
+    background: linear-gradient(90deg, #140903df, #14090365 54%, #14090322);
     z-index: -1;
   }
-  .feature-copy {
-    padding-right: 10%;
+  .vip .backdrop {
+    object-position: 65% 50%;
   }
-  .feature-copy p:first-child {
-    font-size: 14px;
+  .panel:not(.active):after {
+    background: linear-gradient(0deg, #000b, transparent 56%, #0007);
+  }
+  .shandez .backdrop {
+    object-position: 77% 40%;
+    transform: scale(1.32);
+  }
+  .shandez {
+    color: #311911;
+    background: #eadac7;
+  }
+  .shandez:not(.active):after {
+    background: linear-gradient(0deg, #f9e9d3 5%, #f9e9d330 82%, #f9e9d3);
+  }
+  .shandez.active:after {
+    background: #f3d6adef;
+  }
+  .switch:not([hidden]) {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    border: none;
+    color: inherit;
+    background: transparent;
+    padding: 26px 0;
+  }
+  .switch span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font: 550 clamp(20px, 2vw, 32px) var(--display);
+    letter-spacing: -0.045em;
+  }
+  .switch b {
+    font: normal 28px/1 var(--body);
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    transition: transform 0.3s;
+  }
+  .switch:hover b {
+    transform: rotate(90deg);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #171711;
+  }
+  .feature:focus-visible,
+  .switch:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -6px;
+    border-radius: inherit;
+  }
+  .feature:not([hidden]) {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    align-items: center;
+    width: calc(82cqw - 24px);
+    height: 100%;
+    padding: 0 3.5cqw;
   }
   .feature-copy h2 {
-    font-size: clamp(40px, 5vw, 84px);
-    margin: 16px 0;
-    line-height: 1;
+    font-size: clamp(38px, 4.5cqw, 74px);
+    margin-bottom: 16px;
   }
-  .feature-copy p:last-of-type {
-    max-width: 31ch;
-    font-size: clamp(16px, 1.2vw, 20px);
+  .feature-copy p {
+    font-size: clamp(15px, 1.3cqw, 20px);
+    max-width: 26ch;
     text-wrap: pretty;
   }
   .feature-copy span {
     display: inline-block;
-    margin-top: 30px;
+    margin-top: 26px;
     border-bottom: 1px solid;
     padding-bottom: 3px;
   }
@@ -152,9 +247,9 @@ const features = [
   .desktop {
     width: 82%;
     margin-left: auto;
-    border-radius: 6px;
-    outline: 1px solid #ffffff54;
-    box-shadow: 0 14px 44px #0007;
+    border-radius: 7px;
+    outline: 1px solid #ffffff61;
+    box-shadow: 0 18px 44px #0007;
     transition: transform 0.5s;
   }
   .desktop:only-child {
@@ -163,16 +258,16 @@ const features = [
   .phone {
     position: absolute;
     left: 5%;
-    bottom: -3%;
+    bottom: -5%;
     width: 24%;
     border-radius: 14% / 7%;
-    border: 5px solid #161411;
-    outline: 1px solid #ffffff70;
-    box-shadow: 0 14px 28px #0006;
+    border: 4px solid #151413;
+    outline: 1px solid #ffffff82;
+    box-shadow: 0 14px 28px #0007;
     transition: transform 0.5s;
   }
   .feature:hover .phone {
-    transform: translateY(-3%);
+    transform: translateY(-4%);
   }
   .feature:hover .desktop {
     transform: translateY(-1%);
@@ -181,7 +276,7 @@ const features = [
   .controls:not([hidden]) {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
   .caption {
     justify-content: space-between;
@@ -204,39 +299,74 @@ const features = [
     color: #aa3516;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .screens {
-      animation: lift 0.5s ease-out;
+    .feature {
+      animation: reveal 0.5s ease-out;
     }
   }
-  @keyframes lift {
+  @keyframes reveal {
     from {
-      transform: translateY(10px);
+      opacity: 0;
+      transform: translateY(12px);
     }
   }
-  @media (max-width: 760px) {
+  @media (max-width: 800px) {
+    .projects {
+      height: auto;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .panel,
+    .panel.active {
+      flex: auto;
+      border-radius: 12px;
+      transition: none;
+    }
+    .panel.active {
+      order: -1;
+    }
+    .panel.active:not(.shandez):after {
+      background: linear-gradient(0deg, #100904eb, #1009049c 44%, #12090516);
+    }
     .feature:not([hidden]) {
+      width: 100%;
       grid-template-columns: 1fr;
-      padding: 8% 6%;
-      gap: 32px;
+      padding: 7%;
+      gap: 26px;
     }
     .screens {
       grid-row: 1;
-    }
-    .feature-copy {
-      padding: 0;
+      width: min(100%, 410px);
+      justify-self: center;
     }
     .feature-copy h2 {
-      font-size: 36px;
-      margin: 6px 0 10px;
+      font-size: 32px;
+      margin-bottom: 8px;
     }
-    .feature-copy p:last-of-type {
-      max-width: none;
+    .feature-copy p {
+      max-width: 38ch;
     }
     .feature-copy span {
-      margin-top: 15px;
+      margin-top: 12px;
     }
-    .feature::before {
-      background: linear-gradient(0deg, #130b08f5, #10090999 62%, #0001);
+    .switch:not([hidden]) {
+      padding: 12px 6%;
+      flex-direction: row;
+    }
+    .switch span {
+      writing-mode: horizontal-tb;
+      transform: none;
+      font-size: 19px;
+    }
+    .switch b {
+      width: 30px;
+      height: 30px;
+      font-size: 21px;
+    }
+    .panel:not(.active):after {
+      background: #0009;
+    }
+    .shandez:not(.active):after {
+      background: #f7e3cacc;
     }
     .phone {
       border-width: 3px;

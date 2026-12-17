@@ -19,7 +19,7 @@ import { services } from "../../data/site";
       <a class="service-row" href={`/services/${service.slug}`}>
         <span class="service-index">0{index + 1}</span>
         <div>
-          <h2>{service.name}</h2>
+          <h2>{service.label ?? service.name}</h2>
           <p>{service.short}</p>
         </div>
         <span class="round-arrow" aria-hidden="true">

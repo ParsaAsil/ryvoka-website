@@ -10,14 +10,17 @@ import { services } from "../data/site";
 >
   <section class="intro wrap">
     <h1>
-      Web design
+      Web design{" "}
+      <span class="skyline">
+        <img src="/images/houston.webp" alt="" />
+      </span>
       <br />
       from <em>Houston.</em>
     </h1>
     <div>
       <p>
-        We’re Ryvoka. We design and build websites for restaurants, service
-        businesses and independent studios across the US.
+        We’re Ryvoka. We build websites that help people find your business,
+        book a service or reserve a table.
       </p>
       <a class="button button-accent" href="/contact?project=Website%20review">
         Get a free website review <span aria-hidden="true">↗</span>
@@ -40,7 +43,7 @@ import { services } from "../data/site";
       {services.map((service) => (
         <a href={"/services/" + service.slug} class="service-row">
           <div>
-            <h3>{service.name}</h3>
+            <h3>{service.label ?? service.name}</h3>
             <p>{service.short}</p>
           </div>
           <span aria-hidden="true">↗</span>
@@ -71,15 +74,48 @@ import { services } from "../data/site";
 <style>
   .intro {
     display: grid;
-    grid-template-columns: 1.65fr 1fr;
+    grid-template-columns: 1.85fr 1fr;
     align-items: end;
     gap: 5%;
     padding-block: clamp(50px, 5vw, 84px);
   }
   .intro h1 {
-    font-size: clamp(72px, 8.65vw, 144px);
+    font-size: clamp(60px, 8.15vw, 144px);
     letter-spacing: -0.079em;
     line-height: 0.92;
+  }
+  .skyline {
+    display: inline-block;
+    vertical-align: 0.025em;
+    width: 1.38em;
+    height: 0.65em;
+    border-radius: 1em;
+    overflow: hidden;
+  }
+  .skyline img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 75% center;
+    transition: transform 0.7s;
+  }
+  .intro h1:hover img {
+    transform: scale(1.15);
+  }
+  .intro em {
+    position: relative;
+    display: inline-block;
+  }
+  .intro em::after {
+    content: "";
+    position: absolute;
+    bottom: -0.09em;
+    left: -2%;
+    width: 101%;
+    height: 0.12em;
+    border-top: 0.035em solid var(--accent);
+    border-radius: 50%;
+    transform: rotate(-3deg);
   }
   .intro em {
     color: #a43b1a;
@@ -107,10 +143,10 @@ import { services } from "../data/site";
       padding-block: 40px 32px;
     }
     .intro h1 {
-      font-size: 14vw;
+      font-size: 13.3vw;
     }
     .intro p {
-      margin: 24px 0 20px;
+      margin: 32px 0 20px;
     }
   }
 </style>

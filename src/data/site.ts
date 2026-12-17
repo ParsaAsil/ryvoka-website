@@ -191,7 +191,8 @@ export const services = [
   {
     slug: "seo",
     name: "Search engine optimization",
-    short: "Technical audits, local search and service pages.",
+    label: "Google search (SEO)",
+    short: "Help customers find your services when they search nearby.",
     headline: "Help customers find your services on Google",
     intro:
       "Search engine optimization helps search engines discover your website and understand the services it offers. We focus on technical structure, useful content and the search needs of your customers.",
@@ -210,7 +211,9 @@ export const services = [
   {
     slug: "geo",
     name: "Generative engine optimization",
-    short: "Clear answers to customer questions in AI search.",
+    label: "AI search (GEO)",
+    short:
+      "Make your services, location and pricing easier for AI tools to understand.",
     headline: "How AI search describes your business",
     intro:
       "Generative engine optimization, or GEO, focuses on making your business and expertise clear to search systems that generate answers. It builds on strong SEO and useful, credible website content.",
