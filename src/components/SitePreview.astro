@@ -103,7 +103,7 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
               height={project.height}
             />
           </span>
-          <span class="mobile-view" hidden>
+          <span class="mobile-view" aria-hidden="true">
             <Phone
               src={project.mobile}
               alt={project.name + " mobile homepage"}
@@ -214,7 +214,7 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     function showScreen(index: number) {
       buttons.forEach((tab, i) => {
         tab.setAttribute("aria-pressed", String(i === index));
-        screens[i].hidden = i !== index;
+        screens[i].setAttribute("aria-hidden", String(i !== index));
       });
     }
     buttons.forEach((button, index) =>
@@ -391,7 +391,16 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     width: 100%;
     height: clamp(330px, 55dvh, 620px);
   }
-  .viewer > [hidden],
+  /* Both frames share a grid cell so the switch stays still at every width. */
+  .viewer > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .viewer > [aria-hidden="true"] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
   .toolbar [hidden] {
     display: none;
   }
@@ -434,6 +443,9 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     align-items: center;
   }
   .devices {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     background: var(--bg);
     padding: 4px;
     border-radius: 40px;
@@ -449,7 +461,21 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     width: 42px;
     font-size: 23px;
   }
+  .devices::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 4px);
+    border-radius: inherit;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .devices:has(button:last-child[aria-pressed="true"])::before {
+    transform: translateX(100%);
+  }
   .devices button {
+    position: relative;
+    justify-content: center;
     width: auto;
     gap: 7px;
     font-size: 14px;
@@ -462,11 +488,10 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     stroke: currentColor;
     stroke-width: 1.8;
   }
-  dialog button:hover {
+  .toolbar button:hover {
     background: #e4e0d6;
   }
   .devices [aria-pressed="true"] {
-    background: var(--ink);
     color: var(--bg);
   }
   .toolbar {
@@ -524,14 +549,32 @@ const address = new URL(project.url).hostname.replace(/^www\./, "");
     gap: 6px;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .viewer > :not([hidden]) {
-      animation: reveal 0.28s ease-out;
+    .canvas {
+      --settle: cubic-bezier(0.2, 0.82, 0.22, 1);
     }
-    @keyframes reveal {
-      from {
-        opacity: 0.3;
-        transform: translateY(8px);
-      }
+    .devices::before {
+      transition: transform 410ms var(--settle);
+    }
+    .devices button {
+      transition: color 160ms ease 40ms;
+    }
+    .viewer > * {
+      transition:
+        transform 520ms var(--settle),
+        opacity 290ms ease-out 65ms,
+        visibility 0s;
+    }
+    .viewer > [aria-hidden="true"] {
+      transition:
+        transform 370ms cubic-bezier(0.35, 0, 0.3, 1),
+        opacity 235ms ease-in-out,
+        visibility 0s 235ms;
+    }
+    .desktop-view[aria-hidden="true"] {
+      transform: translateX(-3%) scale(0.91);
+    }
+    .mobile-view[aria-hidden="true"] {
+      transform: translateX(8%) scale(0.88);
     }
   }
   @media (max-width: 790px) {
