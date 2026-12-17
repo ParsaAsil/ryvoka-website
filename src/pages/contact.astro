@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site, services } from "../data/site";
+import { site, services, projects } from "../data/site";
 const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
 ---
 
@@ -30,6 +30,9 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
           : "Open a draft in your email app or copy your message into webmail. You’ll send it yourself."}
       </p>
       <form
+        data-references={JSON.stringify(
+          Object.fromEntries(projects.map((p) => [p.slug, p.name])),
+        )}
         id="inquiry"
         action={inquiryEndpoint || `mailto:${site.email}`}
         method={inquiryEndpoint ? "post" : "get"}
@@ -128,6 +131,11 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
     select.value = parameter;
   const website = document.querySelector<HTMLInputElement>("#website")!;
   const details = document.querySelector<HTMLTextAreaElement>("#details")!;
+  const reference = new URLSearchParams(location.search).get("inspiredBy");
+  const references = JSON.parse(form?.dataset.references ?? "{}");
+  if (reference && Object.hasOwn(references, reference) && !details.value) {
+    details.value = `I’d like to discuss a website for my business similar to the one you built for ${references[reference]}.`;
+  }
   const backup = document.querySelector<HTMLTextAreaElement>("#backup")!;
   function updateFields() {
     const review = select?.value === "Website review";

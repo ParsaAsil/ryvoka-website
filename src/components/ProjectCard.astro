@@ -1,40 +1,16 @@
 ---
+import SitePreview from "./SitePreview.astro";
 import { projects } from "../data/site";
 interface Props {
   project: (typeof projects)[number];
   priority?: boolean;
 }
 const { project, priority = false } = Astro.props;
-const cover =
-  project.slug === "eat-vatan"
-    ? "vatan-cover"
-    : project.slug === "vip-blacklane"
-      ? "vip-cover"
-      : null;
 ---
 
-<a class="project-card" href={`/work/${project.slug}`}>
-  <div class="project-visual" style={`--project-color:${project.color}`}>
-    {cover ? (
-      <>
-        <img
-          src={`/images/${cover}.webp`}
-          alt=""
-          loading={priority ? "eager" : "lazy"}
-        />
-        <span aria-hidden="true" class={cover}>
-          {cover === "vatan-cover" ? "VATAN" : "VIP BLACKLANE"}
-        </span>
-      </>
-    ) : (
-      <img
-        src={project.image}
-        alt={project.alt}
-        loading={priority ? "eager" : "lazy"}
-      />
-    )}
-  </div>
-  <div class="project-caption">
+<article class="project-card">
+  <SitePreview project={project} priority={priority} />
+  <a class="project-caption" href={`/work/${project.slug}`}>
     <div>
       <h3>{project.name}</h3>
       <p>
@@ -44,8 +20,5 @@ const cover =
     <span class="round-arrow" aria-hidden="true">
       ↗
     </span>
-  </div>
-  {project.status === "In development" && (
-    <p class="project-status">{project.status}</p>
-  )}
-</a>
+  </a>
+</article>

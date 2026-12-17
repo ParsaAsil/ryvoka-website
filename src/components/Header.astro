@@ -2,6 +2,7 @@
 import Brand from "./Brand.astro";
 const path = Astro.url.pathname;
 const links = [
+  { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "Studio" },
@@ -22,7 +23,12 @@ const links = [
   </button>
   <nav id="site-navigation" aria-label="Main navigation">
     {links.map(({ href, label }) => (
-      <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+      <a
+        href={href}
+        aria-current={
+          path === href || path.startsWith(href + "/") ? "page" : undefined
+        }
+      >
         {label}
       </a>
     ))}
@@ -31,7 +37,20 @@ const links = [
     </a>
   </nav>
   <a class="header-contact" href="/contact">
-    Let's talk <span aria-hidden="true">↗</span>
+    <span>Let's talk</span>
+    <svg
+      aria-hidden="true"
+      width="1em"
+      height="1em"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M3 17L17 3M5 3h12v12" />
+    </svg>
   </a>
 </header>
 <script>

@@ -10,16 +10,19 @@ export const site = {
 export const projects = [
   {
     slug: "eat-vatan",
+    preview:
+      "Guests can browse Persian small plates, get a feel for the dining room and reserve a table from the first screen.",
     name: "Eat Vatan",
     industry: "Hospitality",
     location: "Newport Beach, CA",
     image: "/images/vatan.webp",
+    mobile: "/images/vatan-mobile.webp",
     width: 1440,
     height: 1000,
     alt: "Vatan restaurant website with a Persian-inspired hero photograph and reservation button",
     url: "https://www.eatvatan.com/",
     status: "Live website",
-    color: "#5f3a33",
+    color: "#99624e",
     headline: "Persian small plates and table reservations in Newport Beach.",
     focus: "Choosing a place for dinner",
     intro:
@@ -34,16 +37,19 @@ export const projects = [
   },
   {
     slug: "vip-blacklane",
+    preview:
+      "Travelers can compare vehicles and check pricing. Regular riders can go straight to booking their pickup.",
     name: "VIP Blacklane",
     industry: "Transportation",
     location: "Los Angeles, CA",
     image: "/images/vip-blacklane.webp",
+    mobile: "/images/vip-mobile.webp",
     width: 1440,
     height: 820,
     alt: "VIP Blacklane luxury chauffeur website featuring a black SUV and ride booking buttons",
     url: "https://www.vipblacklane.com/",
     status: "Live website",
-    color: "#333337",
+    color: "#526379",
     headline: "From comparing the fleet to booking a ride in Los Angeles.",
     focus: "Planning an airport pickup",
     intro:
@@ -58,15 +64,18 @@ export const projects = [
   },
   {
     slug: "shandez-persian-grill",
+    preview:
+      "A guest can go from craving kabobs to ordering pickup in a few taps. Larger groups have a separate path to catering.",
     name: "Shandez Persian Grill",
     industry: "Hospitality",
     location: "Houston, TX",
     image: "/images/shandez.webp",
+    mobile: "/images/shandez-mobile.webp",
     width: 1440,
     height: 1000,
     alt: "Shandez Persian Grill restaurant website with a charcoal-grilled kebab meal and menu and ordering buttons",
     url: "https://www.shandezpersiangrill.com/",
-    status: "In development",
+    status: "Website project",
     color: "#c2b29b",
     headline: "Pickup, delivery and catering for a Houston grill.",
     focus: "Ordering dinner in Houston",
@@ -78,14 +87,17 @@ export const projects = [
       "Ordering and visit experience",
     ],
     approach:
-      "We’re pairing the menu with an ordering link so diners can act as soon as they choose a dish. Catering has its own route for larger orders, and guests planning a visit can check the hours and address.",
+      "The menu includes an ordering link so diners can act as soon as they choose a dish. Catering has its own route for larger orders, and guests planning a visit can check the hours and address.",
   },
   {
     slug: "fritesfreak",
+    preview:
+      "Event hosts can explore the menu, see the truck in action and ask about booking it for their date.",
     name: "Frites Freak",
     industry: "Food & catering",
     location: "Orange County, CA",
     image: "/images/fritesfreak.webp",
+    mobile: "/images/fritesfreak-mobile.webp",
     width: 1440,
     height: 1000,
     alt: "Frites Freak bold green and yellow food truck website",
@@ -106,10 +118,13 @@ export const projects = [
   },
   {
     slug: "blossom-and-delight",
+    preview:
+      "Hosts can use past table designs to show the team exactly what they have in mind for their own event.",
     name: "Blossom & Delight",
     industry: "Event design",
     location: "Orange County, CA",
     image: "/images/blossom-delight.webp",
+    mobile: "/images/blossom-delight-mobile.webp",
     width: 1440,
     height: 1000,
     alt: "Blossom and Delight event design website in cream and gold",
@@ -130,10 +145,13 @@ export const projects = [
   },
   {
     slug: "northara-studio",
+    preview:
+      "Business owners can compare package details, timelines and revision limits before choosing a website plan.",
     name: "Northara Studio",
     industry: "Digital services",
     location: "California",
     image: "/images/northara.webp",
+    mobile: "/images/northara-mobile.webp",
     width: 1440,
     height: 1000,
     alt: "Northara Studio professional website with editorial black and green design",

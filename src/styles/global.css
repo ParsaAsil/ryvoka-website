@@ -168,11 +168,17 @@ em {
 .header-contact {
   display: flex;
   align-items: center;
-  gap: 26px;
+  justify-content: center;
+  line-height: 1;
+  min-height: 48px;
+  gap: 18px;
   border: 1px solid var(--ink);
   padding: 11px 18px;
   border-radius: 5px;
   font-weight: 650;
+}
+.header-contact span {
+  text-box: trim-both cap alphabetic;
 }
 .header-contact:hover {
   background: var(--ink);
@@ -251,42 +257,6 @@ em {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
-.project-visual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: var(--project-color);
-  aspect-ratio: 1.25;
-  border-radius: 5px;
-}
-.project-visual img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  object-fit: cover;
-  transition: transform 0.65s;
-}
-.project-card:hover img {
-  transform: scale(1.055);
-}
-.project-visual img:only-child {
-  object-fit: contain;
-  width: 90%;
-  filter: drop-shadow(0 10px 15px #0003);
-}
-.project-visual span {
-  z-index: 1;
-  color: white;
-  text-shadow: 0 2px 15px #000;
-  letter-spacing: 0.08em;
-  font-weight: 700;
-  font-size: clamp(18px, 1.7vw, 32px);
-}
-.project-visual .vatan-cover {
-  font: normal clamp(32px, 3.5vw, 65px) Georgia;
-  letter-spacing: 0.17em;
-}
 .services-page {
   padding-top: 45px;
 }
@@ -341,19 +311,12 @@ em {
     color 0.2s,
     transform 0.2s;
 }
-.project-card:hover .round-arrow,
+.project-caption:hover .round-arrow,
 .service-row:hover .round-arrow {
   transform: rotate(9deg);
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
-}
-.project-status {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
 }
 .portfolio-page {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -519,20 +482,6 @@ em {
 }
 .page-intro > .text-link:first-child {
   margin: 0 0 24px;
-}
-.case-image {
-  background: var(--project-color);
-  padding: 6%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.case-image img {
-  max-height: 700px;
-  width: 100%;
-  object-fit: contain;
-  box-shadow: 0 20px 45px #1115;
-  border-radius: 4px;
 }
 .detail-grid {
   display: grid;
@@ -782,6 +731,7 @@ em {
     background: var(--ink);
   }
   .header-contact {
+    min-height: 42px;
     margin-left: auto;
     font-size: 13px;
     gap: 10px;
@@ -816,9 +766,6 @@ em {
     grid-template-columns: 1fr 1fr;
     row-gap: 25px;
   }
-  .case-image {
-    padding: 4%;
-  }
   .contact-direct {
     margin-top: 25px;
   }
@@ -830,7 +777,6 @@ em {
   .header-contact {
     white-space: nowrap;
     gap: 5px;
-    min-height: 42px;
   }
   .brand {
     font-size: 32px;
@@ -838,9 +784,6 @@ em {
   .work-grid {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .project-visual {
-    aspect-ratio: 1.25;
   }
   .service-row {
     grid-template-columns: 24px 1fr 34px;
@@ -889,5 +832,12 @@ em {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .portfolio-page {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
   }
 }
