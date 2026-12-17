@@ -6,23 +6,20 @@ const features = [
   {
     slug: "eat-vatan",
     art: "vatan",
-    category: "Dining",
-    task: "Guests can browse the menu and reserve a table without calling.",
+    task: "Online menus and table reservations.",
     summary:
       "Browse the menu and reserve a table at a Persian restaurant in Newport Beach.",
   },
   {
     slug: "vip-blacklane",
     art: "vip",
-    category: "Chauffeur",
-    task: "Travelers can compare cars and book an airport pickup.",
+    task: "Private airport transfers in Los Angeles.",
     summary: "Compare vehicles and book an airport pickup in Los Angeles.",
   },
   {
     slug: "shandez-persian-grill",
     art: "shandez",
-    category: "Takeout",
-    task: "Diners can order kabobs for pickup or delivery.",
+    task: "Online orders for pickup and delivery.",
     summary:
       "Explore the menu, order pickup or delivery, or plan catering in Houston.",
   },
@@ -34,7 +31,7 @@ const features = [
 
 <section class="wrap" aria-label="Featured websites">
   <div class="projects">
-    {features.map(({ project, art, summary, category, task }, i) => (
+    {features.map(({ project, art, summary, task }, i) => (
       <div class:list={["panel", art, { active: i === 0 }]}>
         {art !== "shandez" && (
           <img class="backdrop" src={"/images/" + art + "-cover.webp"} alt="" />
@@ -56,7 +53,6 @@ const features = [
           hidden={i !== 0}
         >
           <div class="feature-copy">
-            <div class="project-type">{category}</div>
             <h2>{project.name}</h2>
             <p class="task">{task}</p>
             <p>{summary}</p>
@@ -161,7 +157,6 @@ const features = [
   }
 </script>
 <style>
-  .project-type,
   .task {
     display: none;
   }
@@ -428,25 +423,6 @@ const features = [
       line-height: 1.45;
       font-size: clamp(14px, 3.95cqw, 18px);
       max-width: 23ch;
-    }
-    .project-type {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: clamp(10px, 2.9cqw, 13px);
-      font-weight: 650;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .project-type:before {
-      content: "";
-      width: 18px;
-      height: 2px;
-      background: #ffa872;
-    }
-    .shandez .project-type:before {
-      background: #9b3a14;
     }
     .feature-copy span {
       margin-top: 18px;

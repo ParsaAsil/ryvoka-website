@@ -11,7 +11,7 @@ const links = [
 ];
 ---
 
-<header class="header wrap">
+<header class="header wrap" data-home={path === "/" || undefined}>
   <Brand />
   <button
     class="menu-toggle"
@@ -81,3 +81,14 @@ const links = [
     });
   }
 </script>
+
+<style>
+  @media (max-width: 760px) {
+    [data-home] .header-contact {
+      display: none;
+    }
+    [data-home] .menu-toggle {
+      margin-left: auto;
+    }
+  }
+</style>
