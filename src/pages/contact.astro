@@ -1,7 +1,7 @@
 ---
 import Arrow from "../components/Arrow.astro";
 import Base from "../layouts/Base.astro";
-import { site, services, projects } from "../data/site";
+import { site, projects } from "../data/site";
 const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
 ---
 
@@ -73,17 +73,11 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
       >
         <label for="project">What can we help you with?</label>
         <select id="project" name="project">
-          <option>New website</option>
-          <option>Website review</option>
-          {services.map((service) => (
-            <option value={service.name}>
-              {service.label ?? service.name}
-            </option>
-          ))}
-          <option>Launch</option>
-          <option>Grow</option>
-          <option>Scale</option>
-          <option>Other / not sure</option>
+          <option value="New website">Build a new website</option>
+          <option>Update my website</option>
+          <option>Get found online</option>
+          <option value="Website review">Get a free website review</option>
+          <option>I’m not sure yet</option>
         </select>
         {inquiryEndpoint && (
           <>
@@ -167,12 +161,30 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
   const form = document.querySelector<HTMLFormElement>("#inquiry");
   const select = document.querySelector<HTMLSelectElement>("#project");
   const parameter = new URLSearchParams(location.search).get("project");
+  // Keep the original inquiry topic when someone arrives from a specific service or plan.
+  const topics = new Map([
+    ["Launch", "New website"],
+    ["Grow", "New website"],
+    ["Scale", "New website"],
+    ["Web design", "New website"],
+    ["Web development", "New website"],
+    ["Website care", "Update my website"],
+    ["Search engine optimization", "Get found online"],
+    ["Generative engine optimization", "Get found online"],
+    ["Other / not sure", "I’m not sure yet"],
+  ]);
+  const goal = topics.get(parameter ?? "") ?? parameter;
   if (
     select &&
-    parameter &&
-    Array.from(select.options).some((option) => option.value === parameter)
-  )
-    select.value = parameter;
+    goal &&
+    Array.from(select.options).some((option) => option.value === goal)
+  ) {
+    select.value = goal;
+  }
+  let topic =
+    parameter && topics.has(parameter) && parameter !== "Other / not sure"
+      ? parameter
+      : "";
   const website = document.querySelector<HTMLInputElement>("#website")!;
   const details = document.querySelector<HTMLTextAreaElement>("#details")!;
   const reference = new URLSearchParams(location.search).get("inspiredBy");
@@ -187,7 +199,7 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
   const panelTitle = document.querySelector("#inquiry-title")!;
   function updateFields() {
     const review = select?.value === "Website review";
-    const plan = select?.value ?? "";
+    const plan = topic;
     const isPackage = ["Launch", "Grow", "Scale"].includes(plan);
     title.querySelector("span")!.textContent = review ? "Free site" : "Contact";
     title.querySelector("em")!.textContent = review ? "review" : "Parsa";
@@ -215,10 +227,13 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
       ? "Is there anything you’d like me to check?"
       : select?.value === "New website"
         ? "What does your business do, and what should visitors be able to do?"
-        : "What would you like help with?";
+        : "Tell us a little about your project.";
   }
   updateFields();
-  select?.addEventListener("change", updateFields);
+  select?.addEventListener("change", () => {
+    topic = "";
+    updateFields();
+  });
   website.addEventListener("input", () => website.setCustomValidity(""));
   details.addEventListener("input", () => details.setCustomValidity(""));
   form?.addEventListener("input", () => {
@@ -253,6 +268,7 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
       return;
     }
     const data = new FormData(form);
+    if (topic) data.set("project", topic);
     const status = form.querySelector<HTMLElement>(".form-status");
     const button = form.querySelector<HTMLButtonElement>(
       'button[type="submit"]',
@@ -268,6 +284,7 @@ const inquiryEndpoint = import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
         });
         if (!response.ok) throw new Error("Inquiry failed");
         form.reset();
+        topic = "";
         updateFields();
         if (status)
           status.textContent =
